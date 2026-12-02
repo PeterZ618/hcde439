@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Load p5.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.js"></script>
+    <!-- Load p5.webserial library (same as class example) -->
+    <script src="https://unpkg.com/@gohai/p5.webserial@^1/libraries/p5.webserial.js"></script>
+    <title>Sky Dodger - WebSerial Game</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: #0b1021;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+      .controls {
+        margin-bottom: 12px;
+        display: flex;
+        gap: 10px;
+      }
+      button {
+        padding: 10px 18px;
+        font-size: 14px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #2563eb;
+        color: white;
+      }
+      button:hover {
+        background-color: #1d4ed8;
+      }
+      #pauseBtn {
+        background-color: #d97706;
+      }
+      #restartBtn {
+        background-color: #059669;
+      }
+      canvas {
+        border: 2px solid #334155;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Sky Dodger: Arduino Joystick &amp; WebSerial</h2>
+    <div class="controls">
+      <button id="connectBtn">Connect to Arduino</button>
+      <button id="pauseBtn">Pause / Resume (P)</button>
+      <button id="restartBtn">Restart (R)</button>
+    </div>
+    <!-- Load our custom p5.js sketch -->
+    <script src="sketch.js"></script>
+  </body>
+</html>

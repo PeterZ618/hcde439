@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0" />
+    <title>A6: Talking to the Web! - Sky Dodger</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <style>
+      body {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+        color: #222;
+      }
+      .section {
+        margin-bottom: 36px;
+      }
+      .launch-box {
+        background-color: #eff6ff;
+        border-left: 4px solid #2563eb;
+        padding: 16px 20px;
+        border-radius: 6px;
+        margin: 20px 0;
+      }
+      .launch-btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 20px;
+        background-color: #2563eb;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 6px;
+      }
+      .launch-btn:hover {
+        background-color: #1d4ed8;
+      }
+      .calc-box {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin: 16px 0;
+      }
+      details summary {
+        cursor: pointer;
+        font-weight: bold;
+        padding: 10px 14px;
+        background-color: #eef2f6;
+        border-radius: 6px;
+        margin-bottom: 10px;
+      }
+      pre {
+        background-color: #1e293b;
+        color: #f8fafc;
+        padding: 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      img.doc-img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+      }
+      .caption {
+        font-size: 0.95em;
+        color: #495057;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Assignment 6: Talking to the Web — Sky Dodger</h1>
+
+    <div class="header">
+      <p>
+        For Assignment 6, I built <strong>Sky Dodger</strong>, a bidirectional WebSerial arcade game connecting an Arduino UNO and a custom p5.js webpage. The Arduino sends <strong>3 physical inputs</strong> from a joystick module (X-axis, Y-axis, and push-button switch) to steer the jet and pause/resume gameplay. In return, the webpage sends single-character serial commands back to the Arduino to drive <strong>3 physical outputs</strong>: a piezo buzzer (playing custom non-blocking background music and 5 distinct event sound effects) plus Red and Green status LEDs for hits, coin pickups, level-ups, victory, and game over.
+      </p>
+
+      <div class="launch-box">
+        <strong>Interactive Project Page:</strong> Open in Google Chrome or Microsoft Edge with the Arduino connected via USB (ensure Arduino IDE Serial Monitor is closed first).<br />
+        <a class="launch-btn" href="a6_game/game.html" target="_blank">Launch Sky Dodger WebSerial Game &rarr;</a>
+        &nbsp;&nbsp;
+        <a href="a6_game/sketch.js" target="_blank">View raw sketch.js file</a>
+      </div>
+    </div>
+
+    <!-- 1. Schematic & Circuit -->
+    <div class="section">
+      <h2>1. Schematic, Circuit &amp; Calculations</h2>
+
+      <!-- Vector Schematic SVG (Matches Pinout: A0, A1, D2, D8, D9, D10) -->
+      <div style="width: 100%; max-width: 920px; margin: 16px auto; border: 1px solid #ced4da; border-radius: 8px; overflow: hidden; background-color: #ffffff;">
+        <div style="background-color: #f8f9fa; padding: 10px; border-bottom: 1px solid #ced4da; text-align: center; font-weight: bold; color: #343a40;">
+          Circuit Schematic: Arduino UNO + Joystick (3 Inputs) + Buzzer &amp; Dual LEDs (3 Outputs)
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" style="width: 100%; height: auto; display: block; font-family: Arial, sans-serif;">
+          <defs>
+            <g id="gnd">
+              <line x1="-12" y1="0" x2="12" y2="0" stroke="#111" stroke-width="2" />
+              <line x1="-8" y1="5" x2="8" y2="5" stroke="#111" stroke-width="2" />
+              <line x1="-4" y1="10" x2="4" y2="10" stroke="#111" stroke-width="2" />
+            </g>
+            <g id="vcc5">
+              <line x1="0" y1="0" x2="0" y2="-14" stroke="#dc2626" stroke-width="2" />
+              <polygon points="-6,-10 6,-10 0,-22" fill="#dc2626" />
+              <text x="0" y="-26" fill="#dc2626" font-size="13" text-anchor="middle" font-weight="bold">5V</text>
+            </g>
+            <marker id="ledRay" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <polygon points="0,0 6,3 0,6" fill="#f59e0b" />
+            </marker>
+          </defs>
+
+          <!-- ARDUINO UNO -->
+          <rect x="380" y="60" width="140" height="340" rx="8" fill="#00979d" stroke="#005f63" stroke-width="3" />
+          <text x="450" y="230" fill="#ffffff" font-size="20" text-anchor="middle" font-weight="bold" transform="rotate(-90 450,230)" letter-spacing="3">ARDUINO UNO</text>
+
+          <!-- Arduino Left Pin Labels -->
+          <text x="390" y="135" fill="#ffffff" font-size="14" font-weight="bold">A0</text>
+          <text x="390" y="195" fill="#ffffff" font-size="14" font-weight="bold">A1</text>
+          <text x="390" y="255" fill="#ffffff" font-size="14" font-weight="bold">D2</text>
+          <text x="390" y="325" fill="#ffffff" font-size="14" font-weight="bold">5V</text>
+          <text x="390" y="375" fill="#ffffff" font-size="14" font-weight="bold">GND</text>
+
+          <!-- Arduino Right Pin Labels -->
+          <text x="510" y="125" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="end">D8</text>
+          <text x="510" y="235" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="end">D9</text>
+          <text x="510" y="345" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="end">D10</text>
+
+          <!-- LEFT: JOYSTICK MODULE -->
+          <rect x="70" y="95" width="160" height="295" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
+          <text x="150" y="130" fill="#0f172a" font-size="15" text-anchor="middle" font-weight="bold">JOYSTICK MODULE</text>
+          <text x="150" y="150" fill="#475569" font-size="12" text-anchor="middle">(2x 10kΩ Pots + SW)</text>
+          <circle cx="130" cy="235" r="34" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+          <circle cx="130" cy="235" r="16" fill="#334155" />
+
+          <!-- Joystick Pin Labels -->
+          <text x="220" y="135" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">VRx</text>
+          <text x="220" y="195" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">VRy</text>
+          <text x="220" y="255" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="end">SW</text>
+          <text x="220" y="325" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="end">+5V</text>
+          <text x="220" y="375" fill="#111111" font-size="13" font-weight="bold" text-anchor="end">GND</text>
+
+          <!-- Joystick Wiring -->
+          <line x1="230" y1="130" x2="380" y2="130" stroke="#2563eb" stroke-width="2.5" />
+          <text x="305" y="122" fill="#2563eb" font-size="12" text-anchor="middle">X-Axis (0–5V)</text>
+
+          <line x1="230" y1="190" x2="380" y2="190" stroke="#7c3aed" stroke-width="2.5" />
+          <text x="305" y="182" fill="#7c3aed" font-size="12" text-anchor="middle">Y-Axis (0–5V)</text>
+
+          <line x1="230" y1="250" x2="380" y2="250" stroke="#0d9488" stroke-width="2.5" />
+          <text x="305" y="242" fill="#0d9488" font-size="12" text-anchor="middle">INPUT_PULLUP</text>
+
+          <line x1="230" y1="320" x2="380" y2="320" stroke="#dc2626" stroke-width="2.5" />
+          <line x1="230" y1="370" x2="380" y2="370" stroke="#111111" stroke-width="2.5" />
+
+          <!-- RIGHT 1: PIEZO BUZZER (D8) -->
+          <line x1="520" y1="120" x2="650" y2="120" stroke="#d97706" stroke-width="2.5" />
+          <rect x="650" y="108" width="16" height="24" fill="#fef3c7" stroke="#111" stroke-width="2" />
+          <path d="M 666 108 L 690 92 V 148 L 666 132" fill="#fef3c7" stroke="#111" stroke-width="2" />
+          <text x="678" y="82" fill="#0f172a" font-size="14" text-anchor="middle" font-weight="bold">Piezo Buzzer</text>
+          <text x="635" y="112" fill="#d97706" font-size="12" font-weight="bold">+</text>
+          <text x="702" y="112" fill="#111" font-size="12" font-weight="bold">&minus;</text>
+          <line x1="690" y1="120" x2="790" y2="120" stroke="#111" stroke-width="2.5" />
+          <line x1="790" y1="120" x2="790" y2="145" stroke="#111" stroke-width="2.5" />
+          <use href="#gnd" x="790" y="145" />
+
+          <!-- RIGHT 2: RED LED (D9) -->
+          <line x1="520" y1="230" x2="575" y2="230" stroke="#dc2626" stroke-width="2.5" />
+          <!-- 220 Ohm Resistor -->
+          <rect x="575" y="220" width="54" height="20" fill="#ffffff" stroke="#111" stroke-width="2" />
+          <text x="602" y="212" fill="#111" font-size="13" text-anchor="middle" font-weight="bold">220Ω</text>
+          <line x1="629" y1="230" x2="690" y2="230" stroke="#dc2626" stroke-width="2.5" />
+          <!-- Red LED Symbol -->
+          <polygon points="690,216 690,244 716,230" fill="#ef4444" stroke="#991b1b" stroke-width="2" />
+          <line x1="716" y1="216" x2="716" y2="244" stroke="#991b1b" stroke-width="2.5" />
+          <line x1="704" y1="212" x2="715" y2="200" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#ledRay)" />
+          <line x1="714" y1="214" x2="725" y2="202" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#ledRay)" />
+          <text x="703" y="264" fill="#b91c1c" font-size="13" text-anchor="middle" font-weight="bold">Red LED (Hit/Lose)</text>
+          <line x1="716" y1="230" x2="790" y2="230" stroke="#111" stroke-width="2.5" />
+          <line x1="790" y1="230" x2="790" y2="255" stroke="#111" stroke-width="2.5" />
+          <use href="#gnd" x="790" y="255" />
+
+          <!-- RIGHT 3: GREEN LED (D10) -->
+          <line x1="520" y1="340" x2="575" y2="340" stroke="#16a34a" stroke-width="2.5" />
+          <!-- 220 Ohm Resistor -->
+          <rect x="575" y="330" width="54" height="20" fill="#ffffff" stroke="#111" stroke-width="2" />
+          <text x="602" y="322" fill="#111" font-size="13" text-anchor="middle" font-weight="bold">220Ω</text>
+          <line x1="629" y1="340" x2="690" y2="340" stroke="#16a34a" stroke-width="2.5" />
+          <!-- Green LED Symbol -->
+          <polygon points="690,326 690,354 716,340" fill="#22c55e" stroke="#166534" stroke-width="2" />
+          <line x1="716" y1="326" x2="716" y2="354" stroke="#166534" stroke-width="2.5" />
+          <line x1="704" y1="322" x2="715" y2="310" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#ledRay)" />
+          <line x1="714" y1="324" x2="725" y2="312" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#ledRay)" />
+          <text x="703" y="374" fill="#15803d" font-size="13" text-anchor="middle" font-weight="bold">Green LED (Coin/Win)</text>
+          <line x1="716" y1="340" x2="790" y2="340" stroke="#111" stroke-width="2.5" />
+          <line x1="790" y1="340" x2="790" y2="365" stroke="#111" stroke-width="2.5" />
+          <use href="#gnd" x="790" y="365" />
+        </svg>
+      </div>
+      <p class="caption">
+        <strong>Figure 1 (Schematic):</strong> All connections match the firmware pinout. Pins D9 and D10 were chosen for the LEDs and D8 for the buzzer to avoid Arduino Timer 2 conflicts (which occur on pins 3 and 11 when using <code>tone()</code>).
+      </p>
+
+      <div class="calc-box">
+        <h3>Electrical &amp; Sensor Value Calculations</h3>
+        <ul>
+          <li>
+            <strong>LED Current-Limiting Resistors (220&Omega;):</strong><br />
+            The Arduino UNO digital pins output 5V (max 40mA, recommended &le; 20mA).<br />
+            &bull; <em>Red LED (V<sub>f</sub> &approx; 2.0V):</em> I = (5V &minus; 2.0V) / 220&Omega; = <strong>13.6 mA</strong>.<br />
+            &bull; <em>Green LED (V<sub>f</sub> &approx; 2.2V):</em> I = (5V &minus; 2.2V) / 220&Omega; = <strong>12.7 mA</strong>.<br />
+            Both currents provide crisp brightness while staying safely below the 20mA continuous pin limit.
+          </li>
+          <li>
+            <strong>Joystick <code>analogRead()</code> Voltage Divider Math (A0 &amp; A1):</strong><br />
+            Each joystick axis is a 10k&Omega; potentiometer wired between 5V and GND. The Arduino UNO uses a 10-bit ADC (2<sup>10</sup> = 1024 discrete steps, from <code>0</code> to <code>1023</code>).<br />
+            &bull; <em>At rest (center):</em> V<sub>out</sub> &approx; 2.5V &rarr; <code>analogRead() = (2.5V / 5.0V) &times; 1023 &approx; 512</code>.<br />
+            &bull; <em>Full left / up:</em> V<sub>out</sub> = 0V &rarr; <code>analogRead() = 0</code>.<br />
+            &bull; <em>Full right / down:</em> V<sub>out</sub> = 5V &rarr; <code>analogRead() = 1023</code>.<br />
+            Because mechanical springs rarely return to exactly 512, my p5.js code applies a <strong>deadzone of &plusmn;45</strong> around 512 (<code>abs(joyX - 512) &gt; 45</code>) to prevent drift, and uses <code>map(joyX, 0, 1023, -9, 9)</code> to convert the ADC range into smooth pixel velocity.
+          </li>
+          <li>
+            <strong>Joystick Push Button (Pin D2 with <code>INPUT_PULLUP</code>):</strong><br />
+            Using Arduino's internal ~20k&Omega;&ndash;50k&Omega; pull-up resistor avoids needing an external resistor. When unpressed, D2 reads <code>HIGH</code> (<code>1</code>, 5V); when pressed, the switch shorts D2 to GND and reads <code>LOW</code> (<code>0</code>, 0V). Edge detection (<code>1 &rarr; 0</code>) toggles Pause/Resume once per press.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Physical Breadboard Photo -->
+      <img src="A6电气图.jpg" alt="Breadboard Circuit" style="max-width: 50%; border-radius: 8px;" />
+      <p class="caption">
+        <strong>Figure 2 (Physical Circuit):</strong> Breadboard setup showing the analog joystick connected to A0/A1/D2, the piezo buzzer on D8, and the Red/Green LEDs in series with 220&Omega; resistors on D9 and D10 sharing a common GND rail.
+      </p>
+    </div>
+
+    <!-- 2. Operation GIF / Video -->
+    <div class="section">
+      <h2>2. Circuit &amp; Webpage Operation</h2>
+      <!-- <img class="doc-img" src="a6_operation.gif" alt="Animated demonstration of Sky Dodger WebSerial bidirectional interaction" /> -->
+      <!-- If you prefer an MP4 video instead of a GIF, uncomment the block below and remove the <img> above:
+      -->
+      <video controls autoplay loop muted style="max-width: 100%; border-radius: 8px; border: 1px solid #dee2e6;">
+        <source src="A6 电路演示.mp4" type="video/mp4" />
+      </video>
+      
+      <p class="caption">
+        <strong>Figure 3 (Bidirectional Interaction Demo):</strong> Moving the physical joystick steers the cyan jet on the p5.js canvas and pressing the joystick toggles Pause/Resume (<strong>Arduino &rarr; Web</strong>). Clicking Restart/Pause or triggering in-game events (collecting coins, colliding with enemy planes, leveling up, winning, or losing) sends serial characters back to the Arduino to flash the Red/Green LEDs and play custom non-blocking melodies that seamlessly resume the background music from where it was interrupted (<strong>Web &rarr; Arduino</strong>).
+      </p>
+    </div>
+
+    <!-- 3. Arduino Firmware -->
+    <div class="section">
+      <h2>3. Arduino Firmware (<code>sketch.ino</code>)</h2>
+      <p>
+        The firmware uses a <strong>non-blocking <code>millis()</code> music engine</strong> so the Arduino can continuously stream joystick coordinates every 30ms without freezing during melodies. It also saves the exact BGM note index (<code>bgmSavedIdx</code>) whenever an event sound effect interrupts, resuming the loop seamlessly afterward. (Uses standard <code>pitches.h</code> note definitions.)
+      </p>
+      <details>
+        <summary>Click to expand / collapse Arduino Firmware (fully commented)</summary>
+        <pre><code>// Include the standard pitches header file for musical note definitions
+#include "pitches.h"
+
+// Define analog pin for joystick X-axis
+const int joyXPin = A0;
+// Define analog pin for joystick Y-axis
+const int joyYPin = A1;
+// Define digital pin for joystick push button
+const int joyBtnPin = 2;
+// Define digital pin for the piezo buzzer
+const int buzzerPin = 8;
+// Define digital pin for the red status LED (hit / game over)
+const int redLedPin = 9;
+// Define digital pin for the green status LED (coin / level up / victory)
+const int greenLedPin = 10;
+
+// ==========================================
+// ★ CUSTOM MUSIC SHEETS (自定义曲谱区) ★
+// ==========================================
+
+// 1. Background music notes while playing (loops automatically)
+int bgmNotes[] = {0,
+    NOTE_G4, NOTE_C5, NOTE_C5, NOTE_E5, NOTE_E5, NOTE_C5, NOTE_G4,NOTE_G4,NOTE_G4,NOTE_G4, NOTE_D5,NOTE_C5,NOTE_B4,NOTE_A4, NOTE_G4, 
+    0,
+    NOTE_G4, NOTE_C5, NOTE_C5, NOTE_E5, NOTE_E5, NOTE_C5, NOTE_G4,NOTE_C5, NOTE_B4, NOTE_A4, NOTE_B4, NOTE_C5, NOTE_FS4, NOTE_G4, 
+    0,
+    NOTE_G4, NOTE_B4, NOTE_B4, NOTE_C5, NOTE_B4, NOTE_A4, NOTE_B4, NOTE_C5, NOTE_G4, NOTE_C5, NOTE_B4, NOTE_B4, NOTE_B4, NOTE_F5, NOTE_D5, NOTE_B4, NOTE_C5, 
+    0, 
+    NOTE_C5, NOTE_A4, NOTE_A4, NOTE_A4, NOTE_C5, NOTE_C5, NOTE_G4, NOTE_G4, NOTE_G4, NOTE_G4, NOTE_D5, NOTE_B4,NOTE_C5,
+    };
+// Background music note durations in milliseconds
+int bgmDurs[]  = {180, 
+ 180, 180, 180, 180, 180, 360, 180, 180, 180, 180, 90, 90, 90, 90, 360, 
+ 180, 
+ 180, 180, 180, 180, 180, 360, 180, 180, 180, 90, 90, 180, 180, 360,
+ 180, 
+ 180, 180, 180, 90, 90, 90, 90, 360, 180, 180, 180, 180, 90, 90, 90, 90, 360,
+ 180,
+ 180, 180, 180, 180, 180, 360, 180, 180, 180, 180, 180, 180, 360,
+ };
+
+// Total number of notes in the background music
+const int bgmLen = 63;
+
+// 2. Hit by enemy plane sound notes
+int hitNotes[] = {NOTE_C4, NOTE_D3, NOTE_AS3};
+// Hit sound note durations in milliseconds
+int hitDurs[]  = {90, 90, 180};
+// Total number of notes in the hit sound110, 110
+const int hitLen = 3;
+
+// 3. Level up / promotion melody notes
+int lvlNotes[] = {NOTE_C5, NOTE_E5, NOTE_D5, NOTE_F5, NOTE_E5, NOTE_G5};
+// Level up note durations in milliseconds
+int lvlDurs[]  = {80, 80, 80,80, 80,280};
+// Total number of notes in the level up melody
+const int lvlLen = 6;
+
+// 4. Victory fanfare notes
+int winNotes[] = {NOTE_C5, NOTE_E5, NOTE_G5, NOTE_D5, NOTE_G5, NOTE_B5,NOTE_C6};
+// Victory note durations in milliseconds
+int winDurs[]  = {130, 130, 130,130, 130, 130, 450};
+// Total number of notes in the victory melody
+const int winLen = 7;
+
+// 5. Game over / defeat melody notes
+int loseNotes[] = {NOTE_G4, NOTE_FS4, NOTE_F4, NOTE_E4, NOTE_DS4};
+// Game over note durations in milliseconds
+int loseDurs[]  = {200, 200, 200, 200, 500};
+// Total number of notes in the defeat melody
+const int loseLen = 5;
+
+// 6. Coin pickup quick chime notes
+int coinNotes[] = {NOTE_B5, NOTE_E6};
+// Coin pickup note durations in milliseconds
+int coinDurs[]  = {70, 140};
+// Total number of notes in the coin chime
+const int coinLen = 2;
+
+// ==========================================
+
+// Track whether background music should loop when no SFX is playing
+bool bgmActive = false;
+// Track the active track ID: 0=None, 1=BGM, 2=Hit, 3=LevelUp, 4=Win, 5=Lose, 6=Coin
+int activeTrack = 0;
+// Track the current note index in the active track
+int noteIdx = 0;
+// Save the BGM note index so it can resume after an SFX interrupts it
+int bgmSavedIdx = 0;
+// Track the timestamp when the current note started
+unsigned long noteStartMs = 0;
+// Track the duration of the current note including a short gap
+unsigned long noteGapMs = 0;
+
+// Track the last time joystick data was sent over Serial
+unsigned long lastSendMs = 0;
+// Track the timestamp when temporary LED flashes should turn off
+unsigned long ledOffMs = 0;
+// Track whether an LED flash timer is currently active
+bool ledFlashActive = false;
+
+// Helper function to start a specific music or sound effect track
+void startTrack(int trackId) {
+  // Set the active track ID
+  activeTrack = trackId;
+  // If starting or resuming BGM, restore the saved BGM position; otherwise start SFX from 0
+  noteIdx = (trackId == 1) ? bgmSavedIdx : 0;
+  // Force immediate playback on the next updateMusic call
+  noteGapMs = 0;
+  // Reset note start timer
+  noteStartMs = millis();
+}
+
+// Helper function to play the next note without blocking the main loop
+void updateMusic() {
+  // Exit if no track is active
+  if (activeTrack == 0) return;
+  // Exit if the current note has not finished its duration yet
+  if (millis() - noteStartMs < noteGapMs) return;
+
+  // Declare pointers to hold the active track's notes and durations
+  int* notes = nullptr;
+  // Declare pointer for durations
+  int* durs = nullptr;
+  // Declare variable for track length
+  int len = 0;
+
+  // Select the corresponding arrays based on activeTrack ID
+  if (activeTrack == 1) { notes = bgmNotes; durs = bgmDurs; len = bgmLen; }
+  // Select hit sound arrays
+  else if (activeTrack == 2) { notes = hitNotes; durs = hitDurs; len = hitLen; }
+  // Select level up melody arrays
+  else if (activeTrack == 3) { notes = lvlNotes; durs = lvlDurs; len = lvlLen; }
+  // Select victory fanfare arrays
+  else if (activeTrack == 4) { notes = winNotes; durs = winDurs; len = winLen; }
+  // Select defeat melody arrays
+  else if (activeTrack == 5) { notes = loseNotes; durs = loseDurs; len = loseLen; }
+  // Select coin chime arrays
+  else if (activeTrack == 6) { notes = coinNotes; durs = coinDurs; len = coinLen; }
+
+  // Check if we have reached the end of the current track
+  if (noteIdx >= len) {
+    // If BGM itself finished, loop back to the beginning of BGM
+    if (bgmActive && activeTrack == 1) {
+      // Reset note index to 0 for seamless looping
+      noteIdx = 0;
+      // Reset saved BGM index to 0
+      bgmSavedIdx = 0;
+    }
+    // If a short SFX (Hit/LevelUp/Coin) finished while BGM is active, resume BGM from saved spot
+    else if (bgmActive && (activeTrack == 2 || activeTrack == 3 || activeTrack == 6)) {
+      // Switch active track back to BGM
+      activeTrack = 1;
+      // Restore the exact note index where BGM was interrupted
+      noteIdx = bgmSavedIdx;
+      // Point to BGM notes
+      notes = bgmNotes;
+      // Point to BGM durations
+      durs = bgmDurs;
+    } else {
+      // Stop playback completely for Win, Lose, or Paused states
+      activeTrack = 0;
+      // Silence the buzzer
+      noTone(buzzerPin);
+      // Exit the function
+      return;
+    }
+  }
+
+  // Get the frequency of the current note
+  int freq = notes[noteIdx];
+  // Get the duration of the current note
+  int dur = durs[noteIdx];
+
+  // Play the tone if frequency is greater than 0 (0 acts as a rest)
+  if (freq > 0) {
+    // Emit tone on the buzzer pin
+    tone(buzzerPin, freq, dur);
+  } else {
+    // Silence the buzzer for a rest note
+    noTone(buzzerPin);
+  }
+
+  // Record the start time of this note
+  noteStartMs = millis();
+  // Add a 20% gap between notes for crisp articulation
+  noteGapMs = dur * 1.2;
+  // Advance to the next note index
+  noteIdx++;
+
+  // Continuously save the next BGM note index whenever BGM is playing
+  if (activeTrack == 1) {
+    // Wrap around using modulo so the saved index is always valid
+    bgmSavedIdx = noteIdx % bgmLen;
+  }
+}
+// Setup runs once when the Arduino powers on
+void setup() {
+  // Start serial communication at 9600 baud for WebSerial
+  Serial.begin(9600);
+  // Configure joystick button pin with internal pull-up resistor
+  pinMode(joyBtnPin, INPUT_PULLUP);
+  // Configure buzzer pin as output
+  pinMode(buzzerPin, OUTPUT);
+  // Configure red LED pin as output
+  pinMode(redLedPin, OUTPUT);
+  // Configure green LED pin as output
+  pinMode(greenLedPin, OUTPUT);
+}
+
+// Main loop runs continuously
+void loop() {
+  // 1. Check for incoming single-character commands from the p5.js webpage
+  while (Serial.available() > 0) {
+    // Read one command character from WebSerial
+    char cmd = Serial.read();
+
+    // Command 'P': Game is Playing (start/resume BGM)
+    if (cmd == 'P') {
+      // Enable BGM looping
+      bgmActive = true;
+      // Turn off both LEDs for clean gameplay state
+      digitalWrite(redLedPin, LOW);
+      // Turn off green LED
+      digitalWrite(greenLedPin, LOW);
+      // Start BGM track
+      startTrack(1);
+    }
+    // Command 'S': Game is Stopped or Paused
+    else if (cmd == 'S') {
+      // Disable BGM looping
+      bgmActive = false;
+      // Stop active music track
+      activeTrack = 0;
+      // Silence the buzzer immediately
+      noTone(buzzerPin);
+    }
+    // Command 'C': Coin collected
+    else if (cmd == 'C') {
+      // Flash green LED briefly
+      digitalWrite(greenLedPin, HIGH);
+      // Set LED turn-off timer to 200ms from now
+      ledOffMs = millis() + 200;
+      // Activate LED flash timer
+      ledFlashActive = true;
+      // Play coin chime
+      startTrack(6);
+    }
+    // Command 'H': Hit by an enemy plane
+    else if (cmd == 'H') {
+      // Flash red LED briefly
+      digitalWrite(redLedPin, HIGH);
+      // Set LED turn-off timer to 350ms from now
+      ledOffMs = millis() + 350;
+      // Activate LED flash timer
+      ledFlashActive = true;
+      // Play hit sound effect
+      startTrack(2);
+    }
+    // Command 'L': Level Up
+    else if (cmd == 'L') {
+      // Flash green LED for celebration
+      digitalWrite(greenLedPin, HIGH);
+      // Set LED turn-off timer to 500ms from now
+      ledOffMs = millis() + 500;
+      // Activate LED flash timer
+      ledFlashActive = true;
+      // Play level up melody
+      startTrack(3);
+    }
+    // Command 'V': Victory
+    else if (cmd == 'V') {
+      // Reset saved BGM position so the next game starts from the beginning
+      bgmSavedIdx = 0;
+      // Stop BGM looping
+      bgmActive = false;
+      // Keep green LED lit to celebrate victory
+      digitalWrite(greenLedPin, HIGH);
+      // Ensure red LED is off
+      digitalWrite(redLedPin, LOW);
+      // Disable auto-off flash timer
+      ledFlashActive = false;
+      // Play victory fanfare
+      startTrack(4);
+    }
+    // Command 'G': Game Over (Defeat)
+    else if (cmd == 'G') {
+      // Reset saved BGM position so the next game starts from the beginning
+      bgmSavedIdx = 0;
+      // Stop BGM looping
+      bgmActive = false;
+      // Reset saved BGM position so the next game starts from the beginning
+      bgmSavedIdx = 0;
+      // Keep red LED lit to indicate defeat
+      digitalWrite(redLedPin, HIGH);
+      // Ensure green LED is off
+      digitalWrite(greenLedPin, LOW);
+      // Disable auto-off flash timer
+      ledFlashActive = false;
+      // Play defeat melody
+      startTrack(5);
+    }
+  }
+
+  // 2. Turn off temporary LED flashes once their timer expires
+  if (ledFlashActive && millis() >= ledOffMs) {
+    // Turn off red LED
+    digitalWrite(redLedPin, LOW);
+    // Turn off green LED
+    digitalWrite(greenLedPin, LOW);
+    // Reset flash timer flag
+    ledFlashActive = false;
+  }
+
+  // 3. Update the non-blocking music engine
+  updateMusic();
+
+  // 4. Send joystick readings to the webpage every 30 milliseconds
+  if (millis() - lastSendMs >= 30) {
+    // Update the last send timestamp
+    lastSendMs = millis();
+    // Read joystick X-axis (0 to 1023)
+    int xVal = analogRead(joyXPin);
+    // Read joystick Y-axis (0 to 1023)
+    int yVal = analogRead(joyYPin);
+    // Read joystick button (0 when pressed, 1 when released)
+    int btnVal = digitalRead(joyBtnPin);
+
+    // Send formatted CSV line: x,y,btn
+    Serial.print(xVal);
+    // Print comma separator
+    Serial.print(",");
+    // Print Y value
+    Serial.print(yVal);
+    // Print comma separator
+    Serial.print(",");
+    // Print button state with newline
+    Serial.println(btnVal);
+  }
+}</code></pre>
+      </details>
+    </div>
+
+    <!-- 4. p5.js WebSerial Code -->
+    <div class="section">
+      <h2>4. Webpage p5.js Code (<code>sketch.js</code>)</h2>
+      <p>
+        Built with <code>p5.js</code> and <code>@gohai/p5.webserial</code>. You can also view the standalone file directly here: <a href="a6_game/sketch.js" target="_blank">a6_game/sketch.js</a>.
+      </p>
+      <details>
+        <summary>Click to expand / collapse p5.js Code (fully commented)</summary>
+        <pre><code>// Match the baud rate set in Arduino Serial.begin(9600)
+const BAUD_RATE = 9600;
+// Store the p5.webserial port object
+let port;
+
+// Store latest joystick X reading (center ~512)
+let joyX = 512;
+// Store latest joystick Y reading (center ~512)
+let joyY = 512;
+// Store current joystick button reading (1 = released, 0 = pressed)
+let joyBtn = 1;
+// Store previous joystick button state for edge detection
+let lastJoyBtn = 1;
+
+// Track current game state: "START", "PLAYING", "PAUSED", "WIN", "GAMEOVER"
+let gameState = "START";
+// Track player score
+let score = 0;
+// Track player remaining lives (HP)
+let lives = 3;
+// Track current difficulty level (1 to 3)
+let level = 1;
+// Track temporary invincibility frames after being hit
+let invincibilityTimer = 0;
+// Track temporary level-up banner display frames
+let levelBannerTimer = 0;
+
+// Store player jet position and size
+let player = { x: 480, y: 600, size: 34 };
+// Store active enemy planes array
+let enemies = [];
+// Store active gold coins array
+let coins = [];
+// Store background stars for parallax motion
+let stars = [];
+
+// p5.js setup function runs once at startup
+function setup() {
+  // Initialize p5.webserial connection
+  setupSerial();
+  // Create a 960x680 game canvas
+  createCanvas(960, 680);
+  // Populate 60 background stars
+  for (let i = 0; i &lt; 60; i++) {
+    // Push a star with random position and speed
+    stars.push({ x: random(width), y: random(height), speed: random(1, 3) });
+  }
+
+  // Attach click listener to the Connect button
+  document.getElementById("connectBtn").addEventListener("click", onConnectButtonClicked);
+  // Attach click listener to the Pause/Resume button
+  document.getElementById("pauseBtn").addEventListener("click", togglePause);
+  // Attach click listener to the Restart button
+  document.getElementById("restartBtn").addEventListener("click", restartGame);
+}
+
+// Initialize the p5.webserial object and auto-open previously used ports
+function setupSerial() {
+  // Create the WebSerial instance from p5.webserial library
+  port = createSerial();
+  // Check for previously authorized serial ports
+  let usedPorts = usedSerialPorts();
+  // Automatically open the first previously used port if available
+  if (usedPorts.length &gt; 0) {
+    // Open port at 9600 baud
+    port.open(usedPorts[0], BAUD_RATE);
+  }
+}
+
+// Handle Connect / Disconnect button click
+function onConnectButtonClicked() {
+  // Open port if currently closed
+  if (!port.opened()) {
+    // Prompt user to select Arduino port at 9600 baud
+    port.open(BAUD_RATE);
+  } else {
+    // Close port if currently open
+    port.close();
+  }
+}
+
+// Update connect button label based on port status
+function checkPort() {
+  // Reference the HTML connect button
+  let btn = document.getElementById("connectBtn");
+  // Check if port is closed
+  if (!port.opened()) {
+    // Update button text to prompt connection
+    btn.innerText = "Connect to Arduino";
+    // Return false when disconnected
+    return false;
+  } else {
+    // Update button text to allow disconnecting
+    btn.innerText = "Disconnect";
+    // Return true when connected
+    return true;
+  }
+}
+
+// Read all pending lines from Arduino so joystick input never lags
+function readArduinoData() {
+  // Keep reading while there are complete lines in the serial buffer
+  while (port.available() &gt; 0) {
+    // Read one line terminated by newline
+    let str = port.readUntil("\n");
+    // Skip empty strings
+    if (str.length === 0) break;
+    // Trim whitespace and split CSV values
+    let arr = str.trim().split(",");
+    // Verify we received 3 valid numbers (X, Y, Button)
+    if (arr.length === 3) {
+      // Parse X value
+      let parsedX = Number(arr[0]);
+      // Parse Y value
+      let parsedY = Number(arr[1]);
+      // Parse Button value
+      let parsedBtn = Number(arr[2]);
+      // Update globals only if numbers are valid
+      if (!isNaN(parsedX) &amp;&amp; !isNaN(parsedY) &amp;&amp; !isNaN(parsedBtn)) {
+        // Store joystick X
+        joyX = parsedX;
+        // Store joystick Y
+        joyY = parsedY;
+        // Store joystick button
+        joyBtn = parsedBtn;
+        // Detect button press edge (1 -&gt; 0) to toggle pause
+        if (lastJoyBtn === 1 &amp;&amp; joyBtn === 0) {
+          // Toggle pause/resume on joystick press
+          togglePause();
+        }
+        // Save button state for next frame
+        lastJoyBtn = joyBtn;
+      }
+    }
+  }
+}
+
+// Send a single-character command to Arduino via p5.webserial
+function sendToArduino(cmdChar) {
+  // Only write if the serial port is open
+  if (port &amp;&amp; port.opened()) {
+    // Write command character to Arduino
+    port.write(cmdChar);
+  }
+}
+
+// Toggle between PLAYING and PAUSED states
+function togglePause() {
+  // Pause if currently playing
+  if (gameState === "PLAYING") {
+    // Switch state to PAUSED
+    gameState = "PAUSED";
+    // Tell Arduino to stop BGM
+    sendToArduino("S");
+  }
+  // Resume if currently paused
+  else if (gameState === "PAUSED") {
+    // Switch state to PLAYING
+    gameState = "PLAYING";
+    // Tell Arduino to resume BGM
+    sendToArduino("P");
+  }
+  // Start game if currently on START screen
+  else if (gameState === "START") {
+    // Start a fresh game
+    restartGame();
+  }
+}
+
+// Reset all game variables and start playing
+function restartGame() {
+  // Reset score to zero
+  score = 0;
+  // Reset lives to 3
+  lives = 3;
+  // Reset level to 1
+  level = 1;
+  // Reset invincibility timer
+  invincibilityTimer = 0;
+  // Reset level-up banner timer
+  levelBannerTimer = 0;
+  // Center player horizontally
+  player.x = width / 2;
+  // Position player near the bottom
+  player.y = height - 80;
+  // Clear enemy planes array
+  enemies = [];
+  // Clear coins array
+  coins = [];
+  // Set game state to PLAYING
+  gameState = "PLAYING";
+  // Tell Arduino to start BGM and reset LEDs
+  sendToArduino("P");
+}
+
+// Handle keyboard shortcuts (P/Space to pause, R to restart)
+function keyPressed() {
+  // Press P or Space to pause/resume
+  if (key === "p" || key === "P" || key === " ") {
+    // Toggle pause state
+    togglePause();
+  }
+  // Press R to restart the game
+  if (key === "r" || key === "R") {
+    // Restart game
+    restartGame();
+  }
+}
+
+// p5.js draw function runs 60 times per second
+function draw() {
+  // Check serial connection and read latest Arduino data if open
+  if (checkPort()) {
+    // Process incoming joystick CSV lines
+    readArduinoData();
+  }
+
+  // Paint deep night sky background
+  background(11, 16, 33);
+  // Draw and animate scrolling stars
+  drawStars();
+
+  // Execute active gameplay updates only when PLAYING
+  if (gameState === "PLAYING") {
+    // Move player based on joystick or arrow keys
+    updatePlayer();
+    // Spawn and move enemy planes and coins
+    updateObjects();
+    // Check collisions with coins and enemy planes
+    checkCollisions();
+    // Check score for Level Up or Victory
+    checkProgression();
+  }
+
+  // Draw all coins on screen
+  drawCoins();
+  // Draw all enemy planes on screen
+  drawEnemies();
+  // Draw the player jet
+  drawPlayer();
+  // Draw the top HUD (Score, Level, Lives)
+  drawHUD();
+  // Draw overlays for START, PAUSED, WIN, or GAMEOVER
+  drawOverlays();
+}
+
+// Update player position using Arduino joystick or keyboard arrows
+function updatePlayer() {
+  // Calculate horizontal speed from joystick X with a deadzone around 512
+  let dx = abs(joyX - 512) &gt; 45 ? map(joyX, 0, 1023, -9, 9) : 0;
+  // Calculate vertical speed from joystick Y with a deadzone around 512
+  let dy = abs(joyY - 512) &gt; 45 ? map(joyY, 0, 1023, -9, 9) : 0;
+
+  // Allow keyboard arrows as fallback
+  if (keyIsDown(LEFT_ARROW)) dx = -6;
+  // Move right with right arrow
+  if (keyIsDown(RIGHT_ARROW)) dx = 6;
+  // Move up with up arrow
+  if (keyIsDown(UP_ARROW)) dy = -6;
+  // Move down with down arrow
+  if (keyIsDown(DOWN_ARROW)) dy = 6;
+
+  // Constrain player horizontally inside canvas
+  player.x = constrain(player.x + dx, 25, width - 25);
+  // Constrain player vertically inside canvas
+  player.y = constrain(player.y + dy, 60, height - 25);
+
+  // Decrease invincibility timer if active
+  if (invincibilityTimer &gt; 0) invincibilityTimer--;
+  // Decrease level-up banner timer if active
+  if (levelBannerTimer &gt; 0) levelBannerTimer--;
+}
+
+// Spawn and move enemy planes and gold coins
+function updateObjects() {
+  // Determine enemy spawn interval based on current level
+  let spawnInterval = max(18, 45 - level * 10);
+  // Spawn a new enemy plane periodically
+  if (frameCount % spawnInterval === 0) {
+    // Add enemy plane at random X along top edge
+    enemies.push({
+      x: random(30, width - 30),
+      y: -30,
+      speed: random(2.5, 4.2) + level * 1.1,
+      size: 32
+    });
+  }
+
+  // Spawn a new gold coin every 65 frames
+  if (frameCount % 65 === 0) {
+    // Add coin at random X along top edge
+    coins.push({
+      x: random(30, width - 30),
+      y: -20,
+      speed: 2.6,
+      size: 20
+    });
+  }
+
+  // Move all enemy planes downward
+  for (let i = enemies.length - 1; i &gt;= 0; i--) {
+    // Advance enemy Y position
+    enemies[i].y += enemies[i].speed;
+    // Remove enemy if off-screen
+    if (enemies[i].y &gt; height + 40) enemies.splice(i, 1);
+  }
+
+  // Move all coins downward
+  for (let i = coins.length - 1; i &gt;= 0; i--) {
+    // Advance coin Y position
+    coins[i].y += coins[i].speed;
+    // Remove coin if off-screen
+    if (coins[i].y &gt; height + 30) coins.splice(i, 1);
+  }
+}
+
+// Check collisions between player, coins, and enemy planes
+function checkCollisions() {
+  // Check coin pickups
+  for (let i = coins.length - 1; i &gt;= 0; i--) {
+    // Measure distance between player and coin
+    if (dist(player.x, player.y, coins[i].x, coins[i].y) &lt; 28) {
+      // Add 10 points
+      score += 10;
+      // Remove collected coin
+      coins.splice(i, 1);
+      // Send 'C' to Arduino for coin chime and green LED flash
+      sendToArduino("C");
+    }
+  }
+
+  // Check enemy plane hits when not invincible
+  if (invincibilityTimer === 0) {
+    // Loop through enemy planes
+    for (let i = enemies.length - 1; i &gt;= 0; i--) {
+      // Measure distance between player and enemy
+      if (dist(player.x, player.y, enemies[i].x, enemies[i].y) &lt; 30) {
+        // Deduct 1 life
+        lives--;
+        // Remove the enemy plane
+        enemies.splice(i, 1);
+        // Grant ~1 second of invincibility
+        invincibilityTimer = 60;
+
+        // Check if player ran out of lives
+        if (lives &lt;= 0) {
+          // Transition to GAMEOVER state
+          gameState = "GAMEOVER";
+          // Send 'G' to Arduino for defeat music and red LED
+          sendToArduino("G");
+        } else {
+          // Send 'H' to Arduino for hit sound and red LED flash
+          sendToArduino("H");
+        }
+        // Exit loop after one hit
+        break;
+      }
+    }
+  }
+}
+
+// Check score thresholds for Level Up and Victory
+function checkProgression() {
+  // Promote to Level 2 at 50 points
+  if (level === 1 &amp;&amp; score &gt;= 50) {
+    // Set level to 2
+    level = 2;
+    // Show banner for 90 frames
+    levelBannerTimer = 90;
+    // Send 'L' to Arduino for level-up music
+    sendToArduino("L");
+  }
+  // Promote to Level 3 at 120 points
+  else if (level === 2 &amp;&amp; score &gt;= 120) {
+    // Set level to 3
+    level = 3;
+    // Show banner for 90 frames
+    levelBannerTimer = 90;
+    // Send 'L' to Arduino for level-up music
+    sendToArduino("L");
+  }
+  // Trigger Victory at 200 points
+  else if (score &gt;= 200) {
+    // Transition to WIN state
+    gameState = "WIN";
+    // Send 'V' to Arduino for victory fanfare and green LED
+    sendToArduino("V");
+  }
+}
+
+// Draw scrolling starfield background
+function drawStars() {
+  // Set star color to soft white
+  fill(255, 255, 255, 160);
+  // Disable stroke
+  noStroke();
+  // Loop through stars
+  for (let s of stars) {
+    // Draw star dot
+    ellipse(s.x, s.y, 2.5, 2.5);
+    // Scroll star downward while playing
+    if (gameState === "PLAYING") {
+      // Advance star Y
+      s.y += s.speed;
+      // Wrap star back to top
+      if (s.y &gt; height) { s.y = 0; s.x = random(width); }
+    }
+  }
+}
+
+// Draw the player jet
+function drawPlayer() {
+  // Blink player during invincibility frames
+  if (invincibilityTimer &gt; 0 &amp;&amp; floor(invincibilityTimer / 6) % 2 === 0) return;
+  // Save drawing transform
+  push();
+  // Move origin to player position
+  translate(player.x, player.y);
+  // Set jet color to bright cyan
+  fill(56, 189, 248);
+  // Disable stroke
+  noStroke();
+  // Draw fuselage triangle
+  triangle(0, -20, -18, 16, 18, 16);
+  // Draw cockpit window
+  fill(224, 242, 254);
+  // Draw cockpit ellipse
+  ellipse(0, -2, 8, 14);
+  // Restore drawing transform
+  pop();
+}
+
+// Draw all enemy fighter planes
+function drawEnemies() {
+  // Loop through enemies array
+  for (let e of enemies) {
+    // Save transform
+    push();
+    // Move origin to enemy position
+    translate(e.x, e.y);
+    // Set enemy body color to crimson red
+    fill(239, 68, 68);
+    // Disable stroke
+    noStroke();
+    // Draw downward-pointing enemy fuselage
+    triangle(0, 18, -16, -12, 16, -12);
+    // Draw enemy wings
+    rect(-20, -6, 40, 6, 2);
+    // Set tail fin color to dark red
+    fill(185, 28, 28);
+    // Draw enemy tail fin
+    rect(-8, -16, 16, 5, 2);
+    // Restore transform
+    pop();
+  }
+}
+
+// Draw all gold coins
+function drawCoins() {
+  // Loop through coins array
+  for (let c of coins) {
+    // Set coin fill to gold
+    fill(250, 204, 21);
+    // Set coin rim color
+    stroke(202, 138, 4);
+    // Set rim thickness
+    strokeWeight(2);
+    // Draw circular coin
+    ellipse(c.x, c.y, c.size, c.size);
+    // Disable stroke for text
+    noStroke();
+    // Set text color to dark amber
+    fill(133, 77, 14);
+    // Center align text
+    textAlign(CENTER, CENTER);
+    // Set text size
+    textSize(12);
+    // Render dollar sign
+    text("$", c.x, c.y + 1);
+  }
+}
+
+// Draw top status bar (Score, Level, HP) and bottom live joystick debug readout
+function drawHUD() {
+  // Draw semi-transparent top bar
+  fill(15, 23, 42, 210);
+  // Disable stroke
+  noStroke();
+  // Draw HUD rectangle
+  rect(0, 0, width, 44);
+  // Set HUD text color to white
+  fill(255);
+  // Set text size
+  textSize(16);
+  // Left-align score
+  textAlign(LEFT, CENTER);
+  // Display score and victory target
+  text(`Score: ${score} / 200`, 16, 22);
+  // Center-align level
+  textAlign(CENTER, CENTER);
+  // Display current level
+  text(`Level ${level}`, width / 2, 22);
+  // Right-align lives
+  textAlign(RIGHT, CENTER);
+  // Display hearts for remaining lives
+  text(`HP: ${"❤️".repeat(max(0, lives))}`, width - 16, 22);
+
+  // Display live Arduino joystick readout at bottom-left for easy debugging
+  fill(148, 163, 184);
+  // Set small font size
+  textSize(12);
+  // Left-align debug text
+  textAlign(LEFT, BOTTOM);
+  // Print live X, Y, and Button readings
+  text(`Joystick -&gt; X: ${joyX} | Y: ${joyY} | BTN: ${joyBtn}`, 12, height - 10);
+
+  // Show temporary Level Up banner if active
+  if (levelBannerTimer &gt; 0 &amp;&amp; gameState === "PLAYING") {
+    // Set banner color to bright green
+    fill(74, 222, 128);
+    // Set large font size
+    textSize(28);
+    // Center align text
+    textAlign(CENTER, CENTER);
+    // Render level up text
+    text(`LEVEL ${level}!`, width / 2, 95);
+  }
+}
+
+// Draw modal overlays for START, PAUSED, WIN, and GAMEOVER states
+function drawOverlays() {
+  // Skip overlay during active gameplay
+  if (gameState === "PLAYING") return;
+  // Dim canvas with dark translucent layer
+  fill(0, 0, 0, 165);
+  // Disable stroke
+  noStroke();
+  // Cover entire canvas
+  rect(0, 0, width, height);
+  // Center align overlay text
+  textAlign(CENTER, CENTER);
+  // Set title color to white
+  fill(255);
+  // Set title font size
+  textSize(34);
+
+  // Display START screen
+  if (gameState === "START") {
+    // Draw title
+    text("SKY DODGER", width / 2, height / 2 - 30);
+    // Set subtitle font size
+    textSize(16);
+    // Draw instructions
+    text("Connect Arduino, then press Restart or SPACE to start", width / 2, height / 2 + 20);
+  }
+  // Display PAUSED screen
+  else if (gameState === "PAUSED") {
+    // Draw paused title
+    text("PAUSED", width / 2, height / 2 - 20);
+    // Set subtitle font size
+    textSize(16);
+    // Draw resume prompt
+    text("Press P, SPACE, or Joystick Button to resume", width / 2, height / 2 + 25);
+  }
+  // Display WIN screen
+  else if (gameState === "WIN") {
+    // Set victory color to gold
+    fill(250, 204, 21);
+    // Draw victory title
+    text("VICTORY!", width / 2, height / 2 - 25);
+    // Set subtitle color to white
+    fill(255);
+    // Set subtitle size
+    textSize(18);
+    // Draw final score and restart prompt
+    text(`Final Score: ${score}  |  Press R or Restart to play again`, width / 2, height / 2 + 25);
+  }
+  // Display GAMEOVER screen
+  else if (gameState === "GAMEOVER") {
+    // Set defeat color to red
+    fill(248, 113, 113);
+    // Draw game over title
+    text("GAME OVER", width / 2, height / 2 - 25);
+    // Set subtitle color to white
+    fill(255);
+    // Set subtitle font size
+    textSize(18);
+    // Draw final score and restart prompt
+    text(`Final Score: ${score}  |  Press R or Restart to try again`, width / 2, height / 2 + 25);
+  }
+}</code></pre>
+      </details>
+    </div>
+
+    <!-- 5. AI Usage -->
+    <div class="section">
+      <h2>5. AI Usage Statement</h2>
+      <p>
+        I used Gemini as a programming and debugging assistant for this assignment. Specifically, the AI helped me architect the non-blocking <code>millis()</code> music engine on Arduino (including saving <code>bgmSavedIdx</code> so background music seamlessly resumes after coin, hit, or level-up sound effects), migrate the WebSerial interface to the <code>@gohai/p5.webserial</code> library to resolve port-connection issues, generate the inline SVG circuit schematic, and format this documentation webpage. I designed the game mechanics, wired and tested the physical circuit, customized the melodies, and verified all bidirectional interactions on hardware.
+      </p>
+    </div>
+
+    <p><a href="index.html">&larr; Back to HCDE 439 Homepage</a></p>
+  </body>
+</html>
