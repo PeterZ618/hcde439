@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RainApple — Peter Zhang (张怀予) · HCDE 439 Final Project</title>
+
+  <!-- Typography: Inter (Editorial UI) + Playfair Display (Accent Quotes) + JetBrains Mono (Specs & Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN with Custom RainApple 7-Color Palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            abyss:     'rgb(19, 26, 39)',    // #131a27 - Midnight Abyss
+            navy:      'rgb(16, 47, 84)',    // #102f54 - Deep Ocean Navy
+            slateTeal: 'rgb(55, 115, 130)',  // #377382 - Muted Coastal Teal
+            aqua:      'rgb(102, 201, 212)', // #66c9d4 - Aqua Mist
+            ice:       'rgb(191, 230, 240)', // #bfe6f0 - Ice Dew
+            mist:      'rgb(235, 248, 251)', // #ebf8fb - Pale Mist White
+            gold:      'rgb(247, 205, 69)',  // #f7cd45 - Warm Sun Gold
+          },
+          boxShadow: {
+            'soft': '0 14px 36px -14px rgba(16, 47, 84, 0.14)',
+            'elevated': '0 28px 65px -18px rgba(19, 26, 39, 0.28)',
+            'glow-aqua': '0 0 42px -8px rgba(102, 201, 212, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-mist text-abyss font-sans antialiased selection:bg-aqua/30 selection:text-abyss">
+
+  <!-- =========================================================================
+       Sticky Translucent Navigation Bar (DAIS-inspired crisp editorial header)
+       ========================================================================= -->
+  <nav style="background-color: rgba(19, 26, 39, 0.94);" class="sticky top-0 z-50 backdrop-blur-xl border-b border-aqua/25 shadow-lg">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-aqua to-gold shadow-glow-aqua group-hover:scale-110 transition-transform"></span>
+        <span class="font-bold tracking-tight text-white text-base">RainApple</span>
+        <span class="hidden sm:inline-block text-[11px] font-mono uppercase tracking-wider text-aqua border-l border-slateTeal/70 pl-3">
+          HCDE 439 · Final Project
+        </span>
+      </a>
+      <ul class="flex items-center gap-3.5 sm:gap-6 text-xs sm:text-sm font-medium text-mist">
+        <li><a href="#overview" class="hover:text-gold transition-colors py-2">Overview</a></li>
+        <li><a href="#demo" class="hover:text-gold transition-colors py-2">Demo</a></li>
+        <li><a href="#technical" class="hover:text-gold transition-colors py-2">Technical</a></li>
+        <li><a href="#process" class="hover:text-gold transition-colors py-2">Process</a></li>
+        <li><a href="#ai-usage" class="hover:text-gold transition-colors py-2">AI Usage</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       Full-Bleed Editorial Hero (Inspired by DAIS Split/Full-Impact Banner)
+       ========================================================================= -->
+  <header id="top" class="relative overflow-hidden bg-gradient-to-br from-abyss via-navy to-abyss text-mist">
+    <!-- Subtle Ambient Glows -->
+    <div class="pointer-events-none absolute -top-28 -left-24 w-[560px] h-[380px] rounded-full bg-aqua/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-0 w-[460px] h-[340px] rounded-full bg-gold/10 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Editorial Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-widest uppercase bg-aqua/15 text-aqua border border-aqua/30">
+              HCDE 439 · Physical Computing
+            </span>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-widest uppercase bg-gold/15 text-gold border border-gold/35">
+              Autumn 2026
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.06] text-white">
+            RainApple
+            <span class="block mt-2.5 text-transparent bg-clip-text bg-gradient-to-r from-ice via-aqua to-gold font-semibold text-2xl sm:text-3xl leading-snug">
+              A Quiet, Screen-Free Smart Evaporative Humidifier
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ice/85 leading-relaxed max-w-xl">
+            An apple-inspired, top-fill desktop humidifier engineered from scratch at UW's The MILL—uniting closed-loop 50% humidity control, hidden capacitive touch, a miniature straw float switch, and a single-cable soldered architecture.
+          </p>
+
+          <!-- Author Metadata -->
+          <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-sm text-ice/80 pt-1">
+            <span>By <strong class="text-white font-semibold">Peter Zhang (张怀予)</strong></span>
+            <span class="text-slateTeal">•</span>
+            <span>University of Washington</span>
+            <span class="text-slateTeal">•</span>
+            <span>Built at The MILL</span>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#demo" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold text-abyss font-bold text-sm hover:bg-aqua transition-colors shadow-lg">
+              <span>&#9654;</span> Watch 1-Min Demo
+            </a>
+            <a href="#technical" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 text-white font-semibold text-sm border border-aqua/30 hover:bg-white/15 transition-colors">
+              Explore Technical Specs &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Framed Product Photography (DAIS geometric offset frame) -->
+        <div class="lg:col-span-6">
+          <div class="relative group">
+            <!-- Decorative Offset Gold/Aqua Backdrop -->
+            <div class="hidden sm:block absolute -inset-3 translate-x-3 translate-y-3 rounded-3xl border border-gold/40 bg-gradient-to-br from-aqua/20 to-gold/15"></div>
+            <figure class="relative z-10 rounded-3xl overflow-hidden bg-navy border border-aqua/30 shadow-elevated">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-abyss">
+                <img
+                  src="hero.jpg"
+                  alt="RainApple Final Prototype Glowing on Desk"
+                  data-zoomable="true"
+                  data-caption="Figure 1. The finished RainApple prototype—quietly glowing on a desk with its electronics, epoxy-sealed tank, and rain-curtain duct hidden inside."
+                  onerror="this.onerror=null; this.src='https://placehold.co/1200x900/102f54/66c9d4?text=HERO+PHOTO+%C2%B7+hero.jpg%0A(Finished+RainApple+Glowing+on+Desk)';"
+                  class="w-full h-full object-cover cursor-zoom-in group-hover:scale-[1.03] transition-transform duration-700"
+                />
+                <span class="absolute top-3.5 left-3.5 font-mono text-[11px] px-3 py-1 rounded-full bg-abyss/80 backdrop-blur-md text-aqua border border-aqua/30">
+                  hero.jpg
+                </span>
+              </div>
+              <figcaption class="px-5 py-3.5 bg-abyss/95 border-t border-aqua/15 flex items-center justify-between gap-3 text-xs text-ice/80">
+                <span><strong class="text-gold">Figure 1.</strong> Finished RainApple desktop prototype (click any photo to zoom).</span>
+                <span class="font-mono text-[11px] text-aqua shrink-0">5V USB · 1 Cord</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick-Facts Metrics Ribbon -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-14 pt-8 border-t border-aqua/15">
+        <div class="rounded-2xl bg-white/5 border border-aqua/20 backdrop-blur-md px-5 py-4">
+          <div class="text-2xl sm:text-3xl font-extrabold text-gold font-mono">3</div>
+          <div class="text-xs text-ice/80 mt-1 uppercase tracking-wider font-medium">Distinct Input Sensors</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-aqua/20 backdrop-blur-md px-5 py-4">
+          <div class="text-2xl sm:text-3xl font-extrabold text-aqua font-mono">4</div>
+          <div class="text-xs text-ice/80 mt-1 uppercase tracking-wider font-medium">Independent Actuators</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-aqua/20 backdrop-blur-md px-5 py-4">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">50% RH</div>
+          <div class="text-xs text-ice/80 mt-1 uppercase tracking-wider font-medium">Closed-Loop Target</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-aqua/20 backdrop-blur-md px-5 py-4">
+          <div class="text-2xl sm:text-3xl font-extrabold text-ice font-mono">31.3 kHz</div>
+          <div class="text-xs text-ice/80 mt-1 uppercase tracking-wider font-medium">Silent Fan PWM</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         SECTION 1: PROJECT OVERVIEW (10 pts Part A)
+         DAIS-Inspired 50/50 Alternating Image-Beside-Text Editorial Splits
+         ========================================================================= -->
+    <section id="overview" class="py-16 sm:py-24 bg-mist">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Section Eyebrow & Heading -->
+        <div class="max-w-3xl mb-14 sm:mb-16">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-0.5 w-10 bg-gold"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-slateTeal">01 · Project Overview &amp; Pitch</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-abyss leading-tight mb-4">
+            Stripping Away the Noise, Keeping What Matters
+          </h2>
+          <p class="text-base sm:text-lg text-slateTeal leading-relaxed">
+            Commercial humidifiers are packed with harsh LCD screens, clunky removable tanks, and modes nobody touches. Every physical and digital decision inside RainApple is grounded in calm, everyday usability.
+          </p>
+        </div>
+
+        <!-- 3 Alternating 50/50 Split Stories: What / How / Why -->
+        <div class="space-y-16 sm:space-y-24">
+
+          <!-- Topic 1.1: WHAT IS THE DEVICE? (Image Left · Text Right) -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 -translate-x-2.5 translate-y-2.5 rounded-3xl bg-ice/80"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <img
+                      src="overview_what.jpg"
+                      alt="RainApple Apple-Inspired Top-Fill Form"
+                      data-zoomable="true"
+                      data-caption="RainApple's sculpted top-fill apple silhouette: pour water straight into the top dimple without lifting a tank."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/102f54/ebf8fb?text=overview_what.jpg%0A(Apple+Silhouette+%26+Top-Fill+Pouring+Shot)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-aqua border border-aqua/30">overview_what.jpg</span>
+                  </div>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-aqua font-mono font-bold text-sm flex items-center justify-center">01</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">What Is the Device?</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                A Sculptural, Top-Fill Rain-Curtain Humidifier
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                <strong class="text-navy">RainApple</strong> is a smart evaporative desktop humidifier enclosed in a custom 3D-printed <strong class="text-navy">apple silhouette</strong>. Instead of detaching a dripping plastic water jug, you simply pour water straight into the sculpted top dimple.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Inside, a submersible 5V pump lifts water into a 360&deg; shower ring that forms a gentle internal rain curtain. A whisper-quiet brushless fan draws air up through a central dry duct and across the falling water—evaporating clean moisture with <strong class="text-navy">zero ultrasonic white dust</strong> and <strong class="text-navy">zero harsh screens</strong>.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white border border-ice text-navy">Top-Fill Pouring</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white border border-ice text-navy">Evaporative · Zero White Dust</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white border border-ice text-navy">Water/Air/Electronics Separated</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic 1.2: HOW DOES IT WORK? (Text Left · Image Right) -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6 lg:order-2">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 translate-x-2.5 translate-y-2.5 rounded-3xl bg-aqua/25"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-abyss">
+                    <img
+                      src="overview_how.jpg"
+                      alt="Finger Tapping Hidden Capacitive Touch Zone with RGB Breathing LED"
+                      data-zoomable="true"
+                      data-caption="Single-touch interaction: tapping the hidden capacitive zone on the shell cycles Auto 50% RH, Sleep Mode, and Standby."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/131a27/f7cd45?text=overview_how.jpg%0A(Hand+Tapping+Hidden+Touch+Zone+%2B+RGB+Glow)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-gold border border-gold/30">overview_how.jpg</span>
+                  </div>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 lg:order-1 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-gold font-mono font-bold text-sm flex items-center justify-center">02</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">How Does It Work?</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                One Hidden Touch Zone, Closed-Loop 50% RH &amp; Smart Safety
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Tapping the <strong class="text-navy">hidden capacitive foil sensor</strong> embedded inside the outer shell plays a distinct musical chime and cycles cleanly through three states:
+              </p>
+              <ul class="space-y-2.5 text-sm sm:text-base text-slateTeal">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                  <span><strong class="text-navy">Mode 1 · Smart Auto (Green):</strong> Reads ambient humidity via DHT11 and scales fan speed proportionally—running full speed when dry, slowing smoothly near 50% RH, and automatically pausing both fan and pump once 50% RH is reached.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-500 mt-2 shrink-0"></span>
+                  <span><strong class="text-navy">Mode 2 · Quiet Sleep (Blue):</strong> Locks the brushless fan to its ultra-quiet minimum speed (31.3 kHz PWM) while breathing gently at a 4.5-second human sleep rhythm.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                  <span><strong class="text-navy">Always-On Water Guard:</strong> A custom miniature straw float switch flashes <strong class="text-navy">Yellow + high beeps</strong> when full, and triggers an immediate <strong class="text-navy">Red safety lockout</strong> when empty so the pump never runs dry.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Topic 1.3: WHY DID I BUILD IT? (Image Left · Text Right) -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 -translate-x-2.5 translate-y-2.5 rounded-3xl bg-gold/25"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-slateTeal">
+                    <img
+                      src="overview_why.jpg"
+                      alt="RainApple Sitting Calmly on a Bedside Table"
+                      data-zoomable="true"
+                      data-caption="Designed for sensory comfort: replacing glaring LED panels and noisy motors with a calm sculptural desktop object."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/377382/ebf8fb?text=overview_why.jpg%0A(Calm+Bedside+%2F+Study+Desk+Context+Photo)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-ice border border-ice/30">overview_why.jpg</span>
+                  </div>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-ice font-mono font-bold text-sm flex items-center justify-center">03</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">Why Did I Build It?</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                Designed for Sensory Calm—Not Feature Bloat
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                I started by critically observing how I actually use my own bedroom humidifier. Every store-bought unit has glaring text displays, six confusing buttons, and cheap buzzers—yet in reality, <strong class="text-navy">I only ever use Auto Mode and Night Mode</strong>. Everything else felt like visual and cognitive clutter.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Because I am especially sensitive to harsh motor whine and bright bedroom lights, I set out to engineer a humidifier that looks like a friendly piece of tabletop art, pours as effortlessly as watering a plant, and communicates entirely through soft chimes and slow breathing light.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: DEMO VIDEO & DAIS-STYLE PHOTO-OVERLAY STATE GALLERY (10 pts Part B)
+         ========================================================================= -->
+    <section id="demo" class="py-16 sm:py-24 bg-white border-y border-ice">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="h-0.5 w-10 bg-aqua"></span>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-slateTeal">02 · Live Product Demo</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-abyss">
+              1-Minute Prototype Walkthrough
+            </h2>
+          </div>
+          <span class="inline-flex items-center gap-2 text-xs font-mono px-3.5 py-1.5 rounded-full bg-mist text-navy border border-ice w-fit">
+            <span class="w-2 h-2 rounded-full bg-gold"></span> Screen-Free Ambient UI
+          </span>
+        </div>
+
+        <!-- 16:9 Cinema Video Frame -->
+        <div class="relative w-full pt-[56.25%] rounded-3xl overflow-hidden bg-abyss border border-navy shadow-elevated mb-16">
+          <!-- DEMO VIDEO: Add your 16:9 thumbnail as demo_cover.jpg (or change poster to hero.jpg) -->
+          <video
+            class="absolute inset-0 w-full h-full object-cover"
+            controls
+            playsinline
+            preload="metadata"
+            poster="demo_cover.jpg"
+            src="demo.mp4"
+          >
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+
+        <!-- DAIS-Inspired Photo-Overlay Selection Strip (Like Early Years / Elementary / Middle / High School on DAIS) -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-abyss">Screen-Free Feedback States</h3>
+            <p class="text-sm text-slateTeal mt-1">Each operating mode communicates instantly through synchronized RGB lighting, musical chimes, and airflow.</p>
+          </div>
+          <span class="text-xs font-mono text-slateTeal">5 Interactive States</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Mode Card 1: Startup Calibration -->
+          <figure class="group relative rounded-2xl overflow-hidden bg-abyss border border-navy aspect-[4/5] shadow-soft">
+            <img
+              src="mode_calibration.jpg"
+              alt="Startup Rainbow Self-Calibration"
+              data-zoomable="true"
+              data-caption="Startup Auto-Calibration: White blink awaits finger, rainbow swirl samples 45 readings, double chime enters standby."
+              onerror="this.onerror=null; this.src='https://placehold.co/480x600/131a27/f7cd45?text=mode_calibration.jpg%0A(Rainbow+Boot+LED)';"
+              class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500 opacity-85"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-white">
+              <div class="inline-flex items-center gap-1.5 mb-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-rose-400 via-gold to-aqua"></span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-gold">01 · Boot</span>
+              </div>
+              <div class="text-sm font-bold leading-snug mb-1">Self-Calibration</div>
+              <p class="text-[11px] text-ice/85 leading-relaxed">White blink &rarr; rainbow swirl samples touch &rarr; double chime to dim-white standby.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Mode Card 2: Smart Auto Green -->
+          <figure class="group relative rounded-2xl overflow-hidden bg-abyss border border-navy aspect-[4/5] shadow-soft">
+            <img
+              src="mode_auto_green.jpg"
+              alt="Mode 1 Smart Auto Green Breathing"
+              data-zoomable="true"
+              data-caption="Mode 1 (Smart Auto): Green 4.5s breathing while humidifying; fan scales down smoothly toward 50% RH, solid green when reached."
+              onerror="this.onerror=null; this.src='https://placehold.co/480x600/102f54/66c9d4?text=mode_auto_green.jpg%0A(Green+Auto+Mode+LED)';"
+              class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500 opacity-85"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-white">
+              <div class="inline-flex items-center gap-1.5 mb-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-300">02 · Mode 1</span>
+              </div>
+              <div class="text-sm font-bold leading-snug mb-1">Smart Auto 50%</div>
+              <p class="text-[11px] text-ice/85 leading-relaxed">Green 4.5s breath; proportional fan slows near 50% RH, solid green when target reached.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Mode Card 3: Sleep Blue -->
+          <figure class="group relative rounded-2xl overflow-hidden bg-abyss border border-navy aspect-[4/5] shadow-soft">
+            <img
+              src="mode_sleep_blue.jpg"
+              alt="Mode 2 Quiet Sleep Blue Mode"
+              data-zoomable="true"
+              data-caption="Mode 2 (Quiet Sleep): Whisper-low 31.3 kHz fan speed with calming blue sleep-rhythm breathing."
+              onerror="this.onerror=null; this.src='https://placehold.co/480x600/102f54/bfe6f0?text=mode_sleep_blue.jpg%0A(Blue+Sleep+Mode+LED)';"
+              class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500 opacity-85"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-white">
+              <div class="inline-flex items-center gap-1.5 mb-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-aqua">03 · Mode 2</span>
+              </div>
+              <div class="text-sm font-bold leading-snug mb-1">Quiet Sleep</div>
+              <p class="text-[11px] text-ice/85 leading-relaxed">Whisper-low speed (PWM 90); calming blue breath dims to soft glow at 50% RH.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Mode Card 4: High Water Yellow -->
+          <figure class="group relative rounded-2xl overflow-hidden bg-abyss border border-navy aspect-[4/5] shadow-soft">
+            <img
+              src="mode_high_water.jpg"
+              alt="High Water Overflow Warning Yellow Flash"
+              data-zoomable="true"
+              data-caption="High Water Alert: Straw float bridges upper foil contact—flashing yellow 3 times synced with high-pitched beeps."
+              onerror="this.onerror=null; this.src='https://placehold.co/480x600/377382/f7cd45?text=mode_high_water.jpg%0A(Yellow+Full+Tank+Alert)';"
+              class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500 opacity-85"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-white">
+              <div class="inline-flex items-center gap-1.5 mb-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-gold">04 · Full</span>
+              </div>
+              <div class="text-sm font-bold leading-snug mb-1">High-Water Alert</div>
+              <p class="text-[11px] text-ice/85 leading-relaxed">Upper float contact triggers 3&times; synchronized yellow flashes &amp; beeps to stop pouring.</p>
+            </figcaption>
+          </figure>
+
+          <!-- Mode Card 5: Low Water Red Lock -->
+          <figure class="group relative rounded-2xl overflow-hidden bg-abyss border border-navy aspect-[4/5] shadow-soft">
+            <img
+              src="mode_low_water.jpg"
+              alt="Empty Tank Red Safety Lockout"
+              data-zoomable="true"
+              data-caption="Low-Water Safety Lockout: Immediately shuts down fan and pump, sounds 3 alerts, and holds solid Red until refilled."
+              onerror="this.onerror=null; this.src='https://placehold.co/480x600/131a27/fb7185?text=mode_low_water.jpg%0A(Red+Low-Water+Lock)';"
+              class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500 opacity-85"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-abyss via-abyss/45 to-transparent"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-white">
+              <div class="inline-flex items-center gap-1.5 mb-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="text-[10px] font-mono uppercase tracking-wider text-rose-300">05 · Safety</span>
+              </div>
+              <div class="text-sm font-bold leading-snug mb-1">Dry-Run Lock</div>
+              <p class="text-[11px] text-ice/85 leading-relaxed">Cuts pump &amp; fan immediately, plays 3 alerts, and holds solid Red until water is refilled.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: TECHNICAL IMPLEMENTATION (30 pts)
+         System Architecture, BoM, 50/50 Visual Technical Breakdowns, Full Code & Build Notes
+         ========================================================================= -->
+    <section id="technical" class="py-16 sm:py-24 bg-mist">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mb-12">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-0.5 w-10 bg-gold"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-slateTeal">03 · Technical Implementation</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-abyss leading-tight mb-4">
+            Architecture, Circuits, Soldering &amp; Firmware
+          </h2>
+          <p class="text-base sm:text-lg text-slateTeal leading-relaxed">
+            Built to be fully reproducible: every sensor, dual-MOSFET driver, and 5V power rail is permanently soldered onto an Arduino Prototype Shield powered by a single external 5V USB cable—zero loose breadboards inside.
+          </p>
+        </div>
+
+        <!-- 3.1 System Architecture SVG Diagram -->
+        <div class="mb-16">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-abyss">System Architecture &amp; Pinout Overview</h3>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-white border border-ice text-navy">3 Sensors &rarr; Arduino Uno &rarr; 4 Actuators</span>
+          </div>
+          <div class="rounded-3xl bg-abyss border border-navy p-5 sm:p-8 shadow-elevated overflow-x-auto">
+            <svg viewBox="0 0 960 320" class="w-full min-w-[740px] h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RainApple System Architecture Diagram">
+              <defs>
+                <marker id="arrow-aqua" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#66c9d4" />
+                </marker>
+                <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f7cd45" />
+                </marker>
+              </defs>
+
+              <text x="135" y="24" text-anchor="middle" fill="#66c9d4" font-size="11.5" font-weight="700" letter-spacing="1.5" font-family="Inter, sans-serif">3 INPUT SENSORS</text>
+              <text x="480" y="24" text-anchor="middle" fill="#f7cd45" font-size="11.5" font-weight="700" letter-spacing="1.5" font-family="Inter, sans-serif">CONTROLLER &amp; POWER</text>
+              <text x="825" y="24" text-anchor="middle" fill="#bfe6f0" font-size="11.5" font-weight="700" letter-spacing="1.5" font-family="Inter, sans-serif">4 INDEPENDENT OUTPUTS</text>
+
+              <!-- INPUT 1 -->
+              <rect x="20" y="42" width="230" height="72" rx="14" fill="#102f54" stroke="#66c9d4" stroke-width="1.5" />
+              <text x="135" y="70" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family="Inter, sans-serif">Hidden Capacitive Touch</text>
+              <text x="135" y="92" text-anchor="middle" fill="#bfe6f0" font-size="11" font-family="JetBrains Mono, monospace">Pins A0 (Send) / A1 (Recv)</text>
+
+              <!-- INPUT 2 -->
+              <rect x="20" y="130" width="230" height="72" rx="14" fill="#102f54" stroke="#66c9d4" stroke-width="1.5" />
+              <text x="135" y="158" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family="Inter, sans-serif">DHT11 Humidity Sensor</text>
+              <text x="135" y="180" text-anchor="middle" fill="#bfe6f0" font-size="11" font-family="JetBrains Mono, monospace">Pin 7 · Target 50% RH (±3%)</text>
+
+              <!-- INPUT 3 -->
+              <rect x="20" y="218" width="230" height="78" rx="14" fill="#102f54" stroke="#f7cd45" stroke-width="1.5" />
+              <text x="135" y="246" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family="Inter, sans-serif">DIY Straw Float Switch</text>
+              <text x="135" y="266" text-anchor="middle" fill="#f7cd45" font-size="11" font-family="JetBrains Mono, monospace">Pin A2 (Low) / A3 (High)</text>
+              <text x="135" y="283" text-anchor="middle" fill="#bfe6f0" font-size="10" font-family="Inter, sans-serif">Common GND · INPUT_PULLUP</text>
+
+              <!-- Arrows Left -> Center -->
+              <line x1="250" y1="78" x2="342" y2="112" stroke="#66c9d4" stroke-width="1.8" marker-end="url(#arrow-aqua)" />
+              <line x1="250" y1="166" x2="342" y2="166" stroke="#66c9d4" stroke-width="1.8" marker-end="url(#arrow-aqua)" />
+              <line x1="250" y1="254" x2="342" y2="218" stroke="#f7cd45" stroke-width="1.8" marker-end="url(#arrow-gold)" />
+
+              <!-- CENTER -->
+              <rect x="350" y="42" width="260" height="196" rx="18" fill="#131a27" stroke="#66c9d4" stroke-width="2" />
+              <text x="480" y="72" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">Arduino + Prototype Shield</text>
+              <line x1="376" y1="86" x2="584" y2="86" stroke="#377382" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="480" y="108" text-anchor="middle" fill="#ebf8fb" font-size="11.5" font-family="Inter, sans-serif">• 2-Step Trimmed-Mean Calibration</text>
+              <text x="480" y="130" text-anchor="middle" fill="#ebf8fb" font-size="11.5" font-family="Inter, sans-serif">• 350 ms Float Debounce &amp; Safety Lock</text>
+              <text x="480" y="152" text-anchor="middle" fill="#66c9d4" font-size="11.5" font-family="Inter, sans-serif">• Proportional Humidity Control (50%)</text>
+              <text x="480" y="174" text-anchor="middle" fill="#f7cd45" font-size="11.5" font-family="Inter, sans-serif">• 31.3 kHz Silent Fan PWM (Timer2)</text>
+              <text x="480" y="196" text-anchor="middle" fill="#bfe6f0" font-size="11.5" font-family="Inter, sans-serif">• Volume.h Audio + Timer1 Restore</text>
+              <text x="480" y="218" text-anchor="middle" fill="#66c9d4" font-size="10.5" font-family="JetBrains Mono, monospace">Permanently Soldered Board</text>
+
+              <!-- Single 5V Power Bus -->
+              <rect x="350" y="252" width="260" height="44" rx="12" fill="#f7cd45" />
+              <text x="480" y="272" text-anchor="middle" fill="#131a27" font-size="12" font-weight="800" font-family="Inter, sans-serif">Single 5V USB Power Bus</text>
+              <text x="480" y="287" text-anchor="middle" fill="#102f54" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Feeds Arduino + Fan + Pump (1 Cord)</text>
+              <line x1="480" y1="252" x2="480" y2="241" stroke="#f7cd45" stroke-width="2" />
+
+              <!-- Arrows Center -> Right -->
+              <line x1="610" y1="88" x2="698" y2="68" stroke="#66c9d4" stroke-width="1.8" marker-end="url(#arrow-aqua)" />
+              <line x1="610" y1="126" x2="698" y2="132" stroke="#66c9d4" stroke-width="1.8" marker-end="url(#arrow-aqua)" />
+              <line x1="610" y1="168" x2="698" y2="196" stroke="#66c9d4" stroke-width="1.8" marker-end="url(#arrow-aqua)" />
+              <line x1="610" y1="208" x2="698" y2="262" stroke="#f7cd45" stroke-width="1.8" marker-end="url(#arrow-gold)" />
+
+              <!-- OUTPUTS -->
+              <rect x="706" y="40" width="234" height="54" rx="12" fill="#102f54" stroke="#bfe6f0" stroke-width="1.5" />
+              <text x="823" y="63" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">4010 Brushless Fan</text>
+              <text x="823" y="81" text-anchor="middle" fill="#66c9d4" font-size="10.5" font-family="JetBrains Mono, monospace">MOSFET #1 · Pin 3 (31.3kHz PWM)</text>
+
+              <rect x="706" y="106" width="234" height="54" rx="12" fill="#102f54" stroke="#bfe6f0" stroke-width="1.5" />
+              <text x="823" y="129" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">5V Submersible Pump</text>
+              <text x="823" y="147" text-anchor="middle" fill="#66c9d4" font-size="10.5" font-family="JetBrains Mono, monospace">MOSFET #2 · Pin 8 (Digital ON/OFF)</text>
+
+              <rect x="706" y="172" width="234" height="54" rx="12" fill="#102f54" stroke="#bfe6f0" stroke-width="1.5" />
+              <text x="823" y="195" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">RGB Status / Breathing LED</text>
+              <text x="823" y="213" text-anchor="middle" fill="#bfe6f0" font-size="10.5" font-family="JetBrains Mono, monospace">Pins 9 (R) · 10 (G) · 11 (B)</text>
+
+              <rect x="706" y="238" width="234" height="54" rx="12" fill="#102f54" stroke="#f7cd45" stroke-width="1.5" />
+              <text x="823" y="261" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="Inter, sans-serif">Piezo Buzzer</text>
+              <text x="823" y="279" text-anchor="middle" fill="#f7cd45" font-size="10.5" font-family="JetBrains Mono, monospace">Pin 5 · Volume.h Chimes &amp; Alerts</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3.2 Bill of Materials (BoM) -->
+        <div class="mb-16">
+          <h3 class="text-xl sm:text-2xl font-bold text-abyss mb-4">Bill of Materials (BoM)</h3>
+          <div class="rounded-3xl bg-white border border-ice shadow-soft overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-navy text-mist">
+                  <th class="py-4 px-5 font-semibold text-xs uppercase tracking-wider">Subsystem</th>
+                  <th class="py-4 px-5 font-semibold text-xs uppercase tracking-wider">Component</th>
+                  <th class="py-4 px-5 font-semibold text-xs uppercase tracking-wider text-center">Qty</th>
+                  <th class="py-4 px-5 font-semibold text-xs uppercase tracking-wider">Pin / Engineering Role</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ice/70 text-slateTeal">
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Controller &amp; PCB</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">Arduino Uno + Soldered Prototype Shield</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1</td>
+                  <td class="py-3.5 px-5">All resistors, dual MOSFETs, flyback diodes, and power rails permanently soldered onto shield.</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Power Architecture</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">5V USB Power Cable (Spliced Internal Bus)</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1</td>
+                  <td class="py-3.5 px-5">Feeds both Arduino 5V/GND and high-current fan/pump rails simultaneously so only <strong>one cable</strong> exits the body.</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Input 1 · Touch</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">Foil Touch Pad + 10 M&Omega; Resistor Network</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1 set</td>
+                  <td class="py-3.5 px-5"><code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">A0 / A1</code> · Hidden beneath outer PLA shell; self-calibrates on boot.</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Input 2 · Humidity</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">DHT11 Digital Humidity Sensor</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1</td>
+                  <td class="py-3.5 px-5"><code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">Pin 7</code> · Samples room RH every 2s to regulate 50% RH target (±3% hysteresis).</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Input 3 · Water</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">Custom Straw Float Switch (Straw, Skewer, Copper Foil, Tape Shims, Hot Glue)</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1</td>
+                  <td class="py-3.5 px-5"><code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">A2 / A3</code> · Fits 8.4 cm tank; detects Low (empty lock), Medium (normal), and High (full alert).</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Output 1 · Air</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">5V 4010 Raspberry Pi Brushless Fan (De-framed)</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1</td>
+                  <td class="py-3.5 px-5"><code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">Pin 3 (MOSFET #1)</code> · Suspended in custom 3D-printed spider mount inside 4.2 cm duct; 31.3 kHz silent PWM.</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Output 2 · Water</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">Mini 5V Submersible Pump + 8 mm Silicone Tube</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1</td>
+                  <td class="py-3.5 px-5"><code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">Pin 8 (MOSFET #2)</code> · Independently switched ON/OFF so pump keeps full 5V head pressure during low-speed Sleep Mode.</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Output 3 &amp; 4</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">Common-Cathode RGB LED (3&times;220&Omega;) + Piezo Buzzer</td>
+                  <td class="py-3.5 px-5 text-center font-mono">1 each</td>
+                  <td class="py-3.5 px-5"><code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">Pins 9, 10, 11</code> (RGB) &amp; <code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">Pin 5</code> (Buzzer via <code class="font-mono text-xs">Volume.h</code>).</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Power Drivers</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">Logic-Level N-Channel MOSFETs + Flyback Diodes + 10 k&Omega; Pull-downs</td>
+                  <td class="py-3.5 px-5 text-center font-mono">2 sets</td>
+                  <td class="py-3.5 px-5">Separate low-side switches for Fan (Pin 3) and Pump (Pin 8) with inductive kickback protection.</td>
+                </tr>
+                <tr class="hover:bg-mist/50 transition-colors">
+                  <td class="py-3.5 px-5 font-semibold text-navy">Enclosure</td>
+                  <td class="py-3.5 px-5 text-abyss font-medium">3D-Printed PLA (Prusa MK4S) + Food-Safe ArtResin Epoxy</td>
+                  <td class="py-3.5 px-5 text-center font-mono">6 parts</td>
+                  <td class="py-3.5 px-5">Base, outer shell, epoxy-sealed tank with crescent dry wire tunnel, 4010 spider mount, rain-shower lid + baffle, apple lid.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3.3 DAIS-Style Alternating 50/50 Visual Technical Deep-Dives (Every Technical Topic Paired With Photography/Schematic) -->
+        <div class="space-y-16 sm:space-y-20 mb-16">
+
+          <!-- Tech Split 1: Circuit Schematic & Dual MOSFET Power -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-2.5 -translate-x-2 translate-y-2 rounded-3xl bg-ice/80"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <img
+                      src="schematic.png"
+                      alt="RainApple Complete Circuit Schematic"
+                      data-zoomable="true"
+                      data-caption="Figure 2. Full circuit schematic with dual low-side N-channel MOSFETs, flyback diodes, 10M-ohm touch network, DHT11, and 3-state straw float."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/102f54/66c9d4?text=schematic.png%0A(Full+Circuit+Schematic%3A+Dual+MOSFETs+%2B+Sensors)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-aqua border border-aqua/30">schematic.png</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Figure 2.</strong> Complete schematic (click to inspect resistor values &amp; pin connections).
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block text-xs font-mono font-bold uppercase tracking-[0.18em] text-aqua bg-navy px-3 py-1 rounded-full">Circuit &amp; Power Design</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-abyss leading-snug">
+                Dual MOSFET Decoupling &amp; Inductive Protection
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Separating the <strong class="text-navy">4010 brushless fan (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-ice">Pin 3</code>)</strong> and <strong class="text-navy">5V submersible pump (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-ice">Pin 8</code>)</strong> onto two independent N-channel MOSFETs is crucial to real-world performance.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Even when Sleep Mode throttles the fan down to PWM 90 for near-silent airflow, the pump still requires a steady full 5V to maintain enough water head pressure to reach the top rain-shower lid. Both inductive loads include <strong class="text-navy">flyback diodes</strong> across their terminals and <strong class="text-navy">10 k&Omega; gate pull-down resistors</strong> to prevent accidental turn-on during boot.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tech Split 2: Soldered Prototype Shield & Single USB Cord -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 lg:order-2">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-2.5 translate-x-2 translate-y-2 rounded-3xl bg-gold/25"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-abyss">
+                    <img
+                      src="prototype_shield.jpg"
+                      alt="Permanently Soldered Arduino Prototype Shield and Single USB Cable"
+                      data-zoomable="true"
+                      data-caption="Figure 3. Permanently soldered Arduino Prototype Shield integrating dual MOSFET drivers, pull-down/LED resistors, and single 5V USB power entry."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/131a27/f7cd45?text=prototype_shield.jpg%0A(Soldered+Prototype+Shield+%26+Single+5V+USB+Cord)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-gold border border-gold/30">prototype_shield.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Figure 3.</strong> Soldered Prototype Shield tucked cleanly inside the vented base enclosure.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 lg:order-1 space-y-4">
+              <span class="inline-block text-xs font-mono font-bold uppercase tracking-[0.18em] text-gold bg-navy px-3 py-1 rounded-full">Wiring &amp; Packaging</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-abyss leading-snug">
+                Soldered Prototype Shield &amp; Single-Cable Architecture
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                To eliminate fragile jumper wires and avoid ugly multiple cords (one USB for Arduino + another for motors) sticking out of the shell, I permanently soldered the entire circuit onto an <strong class="text-navy">Arduino Prototype Shield</strong>.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                A single spliced <strong class="text-navy">5V USB power cable</strong> feeds a shared star-grounded power bus inside the base—powering the Arduino, fan, and water pump simultaneously so RainApple looks like a finished consumer product with just one neat cord exiting the rear.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tech Split 3: 31.3kHz Ultrasonic PWM & Timer1 Recovery -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-2.5 -translate-x-2 translate-y-2 rounded-3xl bg-aqua/25"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-abyss">
+                    <img
+                      src="tech_fan_mount.jpg"
+                      alt="De-framed 4010 Brushless Fan Core Suspended in 3D Printed Spider Mount"
+                      data-zoomable="true"
+                      data-caption="Figure 4. De-framed 5V 4010 brushless fan suspended in a custom 3D-printed spider mount with a recessed bottom wire channel."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/131a27/66c9d4?text=tech_fan_mount.jpg%0A(4010+Brushless+Fan+in+Custom+Spider+Mount)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-aqua border border-aqua/30">tech_fan_mount.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Figure 4.</strong> De-framed 4010 fan suspended inside the 4.2 cm air duct with hidden wire channel.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <span class="inline-block text-xs font-mono font-bold uppercase tracking-[0.18em] text-aqua bg-navy px-3 py-1 rounded-full">Acoustics &amp; Timers</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-abyss leading-snug">
+                31.3 kHz Silent PWM &amp; Fixing Timer1/Timer2 Conflicts
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Standard 490 Hz Arduino PWM makes 5V brushless fans emit an annoying high-pitched electrical whine at low speeds. Writing <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-ice text-navy">TCCR2B = (TCCR2B &amp; 0b11111000) | 0x01;</code> shifts Timer2 (Pins 3 &amp; 11) to <strong class="text-navy">31.3 kHz</strong>—completely above human hearing.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Because Arduino's default <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-ice text-navy">tone()</code> hijacks Timer2, I switched to <strong class="text-navy"><code class="font-mono text-xs">Volume.h</code></strong> on Pin 5 for expressive chimes with smooth volume decay, and added a custom <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-ice text-navy">restoreTimer1()</code> routine after every chime so RGB Pins 9 &amp; 10 instantly resume smooth 4.5-second breathing.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tech Split 4: Closed-Loop 50% RH & Robust Sensing -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 lg:order-2">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-2.5 translate-x-2 translate-y-2 rounded-3xl bg-ice/80"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <img
+                      src="tech_sensors_detail.jpg"
+                      alt="DHT11 Sensor, Hidden Foil Touch Pad, and Straw Float Contacts"
+                      data-zoomable="true"
+                      data-caption="Figure 5. Sensor suite close-up: external DHT11 humidity vent, hidden inner-wall touch foil, and 3-state straw float wiring."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/377382/ebf8fb?text=tech_sensors_detail.jpg%0A(DHT11+%2B+Hidden+Touch+Foil+%2B+Float+Wiring)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-ice border border-ice/30">tech_sensors_detail.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Figure 5.</strong> Close-up of the three sensors integrated into the shell and wet reservoir.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 lg:order-1 space-y-4">
+              <span class="inline-block text-xs font-mono font-bold uppercase tracking-[0.18em] text-ice bg-navy px-3 py-1 rounded-full">Control Logic &amp; Filtering</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-abyss leading-snug">
+                50% RH Proportional Loop, 3-State Float &amp; Trimmed-Mean Touch
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                In Smart Auto Mode, the DHT11 polls room humidity every 2 seconds. Fan speed maps proportionally from <strong class="text-navy">full speed (255) at &le;35% RH</strong> down to <strong class="text-navy">whisper-low (90) at 45–50% RH</strong>, shutting off at &ge;50% and resuming only below <strong class="text-navy">47% RH (3% hysteresis)</strong> to prevent rapid cycling.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                For water safety, two copper-foil contacts inside the straw (<code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-ice text-navy">A2</code>, <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-ice text-navy">A3</code> with <code class="font-mono text-xs">INPUT_PULLUP</code>) decode Low, Medium, and High states with a <strong class="text-navy">350 ms debounce</strong>. Meanwhile, startup touch calibration sorts 45 readings and discards the top/bottom 20% outliers so the hidden button works reliably in any room.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- 3.4 Build & Replication Notes Box (Ensures anyone can reproduce RainApple) -->
+        <div class="mb-14 rounded-3xl bg-white border border-ice p-6 sm:p-8 shadow-soft">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-lg bg-gold text-abyss font-mono font-extrabold text-sm flex items-center justify-center">!</span>
+            <h3 class="text-lg sm:text-xl font-bold text-abyss">Replication Notes — How to Build RainApple Yourself</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slateTeal">
+            <div>
+              <h4 class="font-bold text-navy mb-1.5">1. Print &amp; Waterproofing</h4>
+              <p class="leading-relaxed">Print all 6 PLA parts on a 0.4 mm nozzle (4 perimeters for the tank). Seal the interior of the reservoir with food-safe <strong>ArtResin epoxy</strong> mixed strictly at <strong>100:84 by weight</strong> (1:1 by volume) and cure 48 hours before water testing.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy mb-1.5">2. Required Arduino Libraries</h4>
+              <p class="leading-relaxed">Install <code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">Volume</code> (Connor Nishijima), <code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">CapacitiveSensor</code> (Paul Badger), and <code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">DHT sensor library</code> (Adafruit), plus standard <code class="font-mono text-xs bg-mist px-1.5 py-0.5 rounded text-navy">pitches.h</code>.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy mb-1.5">3. Startup Calibration Ritual</h4>
+              <p class="leading-relaxed">Power via a 5V &ge;2A USB adapter. Keep hands clear for 2s during baseline sampling; when the LED blinks white fast, hold your finger on the shell for 3s during the rainbow sweep until the double chime confirms readiness.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.5 Complete, Unbroken Final Arduino Code -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xl sm:text-2xl font-bold text-abyss">Complete Final Arduino Firmware</h3>
+            <span class="text-xs font-mono text-slateTeal">rainapple_final.ino · Fully Commented</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-abyss border border-navy shadow-elevated">
+            <div class="px-5 py-3.5 bg-navy/85 border-b border-aqua/15 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-gold/90"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-aqua/90"></span>
+                <span class="ml-2 font-mono text-xs text-ice/85">rainapple_final.ino</span>
+              </div>
+              <button id="copyCodeBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-aqua/15 text-aqua border border-aqua/30 hover:bg-gold hover:text-abyss hover:border-gold transition-colors cursor-pointer">
+                Copy Code
+              </button>
+            </div>
+            <pre class="p-5 overflow-x-auto max-h-[540px] font-mono text-xs sm:text-[13px] leading-relaxed text-ice"><code id="arduinoCode">#include "Volume.h"
+#include "pitches.h"
+#include &lt;CapacitiveSensor.h&gt;
+#include &lt;DHT.h&gt;
+
+Volume vol; // Defaults to Pin 5 (Timer0)
+
+// ================= Hardware Pin Definitions =================
+const int LED_R_PIN      = 9;     // RGB Red (Timer1 PWM)
+const int LED_G_PIN      = 10;    // RGB Green (Timer1 PWM)
+const int LED_B_PIN      = 11;    // RGB Blue (Timer2 PWM)
+const int MOTOR_PIN      = 3;     // Brushless Fan MOSFET Gate (Timer2, 31.3kHz silent PWM)
+const int BUZZER_PIN     = 5;     // Piezo Buzzer (Volume.h)
+const int DHT_PIN        = 7;     // DHT11 Humidity Sensor Data Pin
+const int PUMP_PIN       = 8;     // Water Pump MOSFET Gate (Digital ON/OFF)
+const int FLOAT_LOW_PIN  = A2;    // Custom Straw Float Switch: Low Contact (Common -> GND)
+const int FLOAT_HIGH_PIN = A3;    // Custom Straw Float Switch: High Contact
+
+#define DHTTYPE DHT11
+DHT dht(DHT_PIN, DHTTYPE);
+
+// Hidden capacitive touch sensor: A0 (Send) &amp; A1 (Receive, connected to foil pad)
+CapacitiveSensor touchSensor(A0, A1);
+
+// Set true for Common-Anode RGB LED; false for Common-Cathode
+const bool COMMON_ANODE = false;
+
+// ================= Closed-Loop Humidity Control Parameters =================
+const float TARGET_HUMIDITY      = 50.0; // Target room relative humidity (50% RH)
+const float HUMIDITY_HYSTERESIS  = 3.0;  // 3% hysteresis (resumes below 47% RH)
+const unsigned long DHT_INTERVAL = 2000; // Poll DHT11 every 2 seconds
+
+float currentHumidity = 0.0;
+bool isHumidifying    = false;
+unsigned long lastDhtRead = 0;
+
+// ================= Auto-Calibrated Touch Parameters =================
+long touchDelta  = 50;
+long maxValidVal = 1000;
+
+// LED brightness &amp; human sleep-rhythm breathing cycle
+const int DIM_WHITE = 20;               // Standby dim white brightness (0-255)
+const int DIM_BLUE  = 30;               // Sleep mode dim blue when target RH reached
+const int SLEEP_BREATH_CYCLE = 4500;    // 4.5s gentle sleep-rhythm breathing cycle
+
+// Brushless fan PWM speed range (0-255)
+const int MOTOR_MAX = 255;              // Full speed
+const int MOTOR_LOW = 90;               // Verified stable quiet minimum speed
+const int MOTOR_OFF = 0;                // Stopped
+
+float baseline   = 0;
+int triggerCount = 0;
+int currentTrack = 0; // 0 = Standby, 1 = Mode 1 (Smart Auto), 2 = Mode 2 (Sleep)
+
+// ================= Custom Straw Float Switch State &amp; Debounce =================
+enum WaterState {
+  STATE_UNKNOWN,
+  STATE_LOW,
+  STATE_MEDIUM,
+  STATE_HIGH
+};
+
+const unsigned long WATER_DEBOUNCE_MS = 350;
+WaterState stableWaterState  = STATE_UNKNOWN;
+WaterState pendingWaterState = STATE_UNKNOWN;
+WaterState lastWaterState    = STATE_UNKNOWN;
+unsigned long waterStateChangeTime = 0;
+
+bool isLowWaterLocked = false;
+
+// ================= Musical Chime Data =================
+const int STRONG_VOL = 255;
+
+int melody1[]    = { NOTE_E4, NOTE_A4, NOTE_B4, NOTE_CS5 };          // Mode 1: Smart Auto
+int durations1[] = { 4, 4, 4, 1 };
+int len1         = sizeof(melody1) / sizeof(melody1[0]);
+
+int melody2[]    = { NOTE_A4, NOTE_A3, NOTE_E4, NOTE_D4, NOTE_CS4 }; // Mode 2: Quiet Sleep
+int durations2[] = { 4, 4, 4, 2, 1 };
+int len2         = sizeof(melody2) / sizeof(melody2[0]);
+
+int melody3[]    = { NOTE_E4, NOTE_CS4, NOTE_A3 };                   // Mode 3: Standby Off
+int durations3[] = { 3, 2, 1 };
+int len3         = sizeof(melody3) / sizeof(melody3[0]);
+
+// ================= RGB LED Control Helpers =================
+void setRGB(int r, int g, int b) {
+  if (COMMON_ANODE) {
+    r = 255 - r;
+    g = 255 - g;
+    b = 255 - b;
+  }
+  analogWrite(LED_R_PIN, r);
+  analogWrite(LED_G_PIN, g);
+  analogWrite(LED_B_PIN, b);
+}
+
+void setSolidRGB(bool rOn, bool gOn, bool bOn) {
+  if (COMMON_ANODE) {
+    rOn = !rOn; gOn = !gOn; bOn = !bOn;
+  }
+  digitalWrite(LED_R_PIN, rOn ? HIGH : LOW);
+  digitalWrite(LED_G_PIN, gOn ? HIGH : LOW);
+  digitalWrite(LED_B_PIN, bOn ? HIGH : LOW);
+}
+
+void setRainbow(byte pos) {
+  if (pos &lt; 85) {
+    setRGB(255 - pos * 3, pos * 3, 0);
+  } else if (pos &lt; 170) {
+    pos -= 85;
+    setRGB(0, 255 - pos * 3, pos * 3);
+  } else {
+    pos -= 170;
+    setRGB(pos * 3, 0, 255 - pos * 3);
+  }
+}
+
+// Restore Timer1 PWM registers after Volume.h playback so RGB Pins 9 &amp; 10 stay functional
+void restoreTimer1() {
+  TCCR1A = _BV(WGM10);
+  TCCR1B = _BV(CS11) | _BV(CS10);
+}
+
+void restoreCurrentModeLED() {
+  if (currentTrack == 1) {
+    setRGB(0, 255, 0);
+  } else if (currentTrack == 2) {
+    setRGB(0, 0, isHumidifying ? 255 : DIM_BLUE);
+  } else {
+    setRGB(DIM_WHITE, DIM_WHITE, DIM_WHITE);
+  }
+}
+
+// Smooth sinusoidal breathing brightness (15 - 255)
+int getSleepBreathBrightness() {
+  float angle = ((float)(millis() % SLEEP_BREATH_CYCLE) / SLEEP_BREATH_CYCLE) * TWO_PI;
+  return 15 + (int)((sin(angle - HALF_PI) + 1.0) * 120.0);
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(LED_R_PIN, OUTPUT);
+  pinMode(LED_G_PIN, OUTPUT);
+  pinMode(LED_B_PIN, OUTPUT);
+  pinMode(MOTOR_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(PUMP_PIN, OUTPUT);
+
+  pinMode(FLOAT_LOW_PIN, INPUT_PULLUP);
+  pinMode(FLOAT_HIGH_PIN, INPUT_PULLUP);
+
+  // Boost Timer2 (Pins 3 &amp; 11) to 31.3 kHz for silent low-speed brushless fan control
+  TCCR2B = (TCCR2B &amp; 0b11111000) | 0x01;
+
+  analogWrite(MOTOR_PIN, MOTOR_OFF);
+  digitalWrite(PUMP_PIN, LOW);
+  digitalWrite(BUZZER_PIN, LOW);
+
+  dht.begin();
+  touchSensor.set_CS_AutocaL_Millis(0xFFFFFFFF);
+  touchSensor.set_CS_Timeout_Millis(300);
+
+  // Run 2-step startup self-calibration for hidden capacitive pad
+  calibrateSensor();
+
+  // Read initial ambient humidity
+  float h = dht.readHumidity();
+  if (!isnan(h)) currentHumidity = h;
+}
+
+void loop() {
+  // ================= 1. Priority Water Level Safety Check (350ms Debounce) =================
+  WaterState waterState = getDebouncedWaterState();
+
+  if (waterState == STATE_LOW) {
+    if (!isLowWaterLocked) {
+      isLowWaterLocked = true;
+      lastWaterState = STATE_LOW;
+
+      // Immediately cut power to fan &amp; pump to prevent dry running
+      analogWrite(MOTOR_PIN, MOTOR_OFF);
+      digitalWrite(PUMP_PIN, LOW);
+      currentTrack = 0;
+      isHumidifying = false;
+      triggerCount = 0;
+
+      Serial.println("!!! [LOW WATER LOCKOUT] System stopped. Please refill water to unlock !!!");
+      Serial.flush();
+
+      setSolidRGB(true, false, false);
+      for (int i = 0; i &lt; 3; i++) {
+        playBeep(NOTE_C6, 150);
+        delay(100);
+      }
+      setRGB(255, 0, 0); // Solid red lock indicator
+    }
+    delay(50);
+    return;
+  }
+
+  // Unlock automatically once tank is refilled to Medium or High
+  if (isLowWaterLocked &amp;&amp; (waterState == STATE_MEDIUM || waterState == STATE_HIGH)) {
+    isLowWaterLocked = false;
+    Serial.println("&gt;&gt;&gt; [WATER RESTORED] Unlocked. Returning to dim-white standby.");
+    setRGB(DIM_WHITE, DIM_WHITE, DIM_WHITE);
+    for (int k = 0; k &lt; 3; k++) {
+      touchSensor.capacitiveSensor(15);
+      delay(30);
+    }
+  }
+
+  // High-water overflow warning (3 yellow flashes + high beeps)
+  if (waterState == STATE_HIGH &amp;&amp; lastWaterState != STATE_HIGH) {
+    lastWaterState = STATE_HIGH;
+    Serial.println("!!! [HIGH WATER ALERT] Tank full - 3 yellow flashes &amp; beeps !!!");
+    Serial.flush();
+
+    for (int i = 0; i &lt; 3; i++) {
+      setSolidRGB(true, true, false);
+      playBeep(NOTE_G6, 180);
+      setRGB(0, 0, 0);
+      delay(200);
+    }
+
+    restoreCurrentModeLED();
+    for (int k = 0; k &lt; 3; k++) {
+      touchSensor.capacitiveSensor(15);
+      delay(30);
+    }
+  } else if (waterState != STATE_UNKNOWN) {
+    lastWaterState = waterState;
+  }
+
+  // ================= 2. Closed-Loop Humidity Control &amp; Breathing LED =================
+  updateHumidityControl();
+
+  // ================= 3. Hidden Capacitive Touch Detection =================
+  long currentVal = getFilteredTouch();
+
+  if (currentVal &lt; 0 || currentVal &gt; maxValidVal) {
+    delay(30);
+    return;
+  }
+
+  long diff = currentVal - (long)baseline;
+
+  if (diff &gt; touchDelta) {
+    triggerCount++;
+  } else {
+    triggerCount = 0;
+    baseline = baseline * 0.92 + currentVal * 0.08;
+  }
+
+  if (triggerCount &gt;= 2) {
+    triggerCount = 0;
+    Serial.print("&gt;&gt;&gt; Touch Triggered! Entering Mode ");
+    Serial.println(currentTrack + 1);
+    Serial.flush();
+
+    if (currentTrack == 0) {
+      // [Enter Mode 1: Smart Auto Green Mode]
+      isHumidifying = (currentHumidity &lt; TARGET_HUMIDITY);
+      int targetSpeed = isHumidifying ? calcMode1FanSpeed(currentHumidity) : MOTOR_OFF;
+
+      setSolidRGB(false, true, false);
+      digitalWrite(PUMP_PIN, isHumidifying ? HIGH : LOW);
+      playTrackAndMotor(melody1, durations1, len1, MOTOR_OFF, targetSpeed, 1500);
+      Serial.println("&lt;&lt;&lt; Active: Mode 1 (Smart Auto 50% RH)");
+    }
+    else if (currentTrack == 1) {
+      // [Enter Mode 2: Quiet Sleep Blue Mode]
+      isHumidifying = (currentHumidity &lt; TARGET_HUMIDITY);
+      int startSpeed  = isHumidifying ? calcMode1FanSpeed(currentHumidity) : MOTOR_OFF;
+      int targetSpeed = isHumidifying ? MOTOR_LOW : MOTOR_OFF;
+
+      setSolidRGB(false, false, true);
+      digitalWrite(PUMP_PIN, isHumidifying ? HIGH : LOW);
+      playTrackAndMotor(melody2, durations2, len2, startSpeed, targetSpeed, 600);
+      Serial.println("&lt;&lt;&lt; Active: Mode 2 (Quiet Sleep Mode)");
+    }
+    else {
+      // [Enter Mode 3: Standby / Off]
+      isHumidifying = false;
+      digitalWrite(PUMP_PIN, LOW);
+      setSolidRGB(false, false, false);
+      playTrackAndMotor(melody3, durations3, len3, MOTOR_LOW, MOTOR_OFF, 600);
+      setRGB(DIM_WHITE, DIM_WHITE, DIM_WHITE);
+      Serial.println("&lt;&lt;&lt; Standby: Off (Dim White)");
+    }
+
+    currentTrack = (currentTrack + 1) % 3;
+
+    delay(50);
+    for (int k = 0; k &lt; 3; k++) {
+      touchSensor.capacitiveSensor(15);
+      delay(30);
+    }
+  }
+
+  delay(30);
+}
+
+// ================= Proportional Fan Speed Calculator (Mode 1) =================
+int calcMode1FanSpeed(float hum) {
+  float diff = TARGET_HUMIDITY - hum;
+  if (diff &lt;= 0) {
+    return MOTOR_OFF;
+  } else if (diff &lt;= 5.0) {
+    // Within 5% of target (45% - 50%): whisper-low speed
+    return MOTOR_LOW;
+  } else if (diff &gt;= 15.0) {
+    // 15%+ below target (&lt;= 35%): full speed
+    return MOTOR_MAX;
+  } else {
+    // Smoothly taper fan speed between 35% and 45% RH
+    return map((long)(diff * 10), 50, 150, MOTOR_LOW, MOTOR_MAX);
+  }
+}
+
+// ================= Closed-Loop Humidity Control &amp; LED Updates =================
+void updateHumidityControl() {
+  if (millis() - lastDhtRead &gt;= DHT_INTERVAL) {
+    lastDhtRead = millis();
+    float h = dht.readHumidity();
+    if (!isnan(h)) {
+      currentHumidity = h;
+      Serial.print("[DHT11] Current RH: ");
+      Serial.print(currentHumidity, 1);
+      Serial.print("% | Target: ");
+      Serial.print(TARGET_HUMIDITY, 0);
+      Serial.print("% | Status: ");
+      if (currentTrack == 0)      Serial.println("Standby");
+      else if (isHumidifying)     Serial.println("Humidifying");
+      else                        Serial.println("Target Reached (Paused)");
+    } else {
+      Serial.println("[DHT11] Read failed - check Pin 7 wiring");
+    }
+  }
+
+  if (currentTrack == 0) return;
+
+  // Hysteresis check: pause at &gt;= 50%, resume at &lt;= 47%
+  if (currentHumidity &gt;= TARGET_HUMIDITY) {
+    isHumidifying = false;
+  } else if (currentHumidity &lt;= TARGET_HUMIDITY - HUMIDITY_HYSTERESIS) {
+    isHumidifying = true;
+  }
+
+  if (currentTrack == 1) {
+    // --- Mode 1: Smart Auto Green ---
+    if (isHumidifying) {
+      int speed = calcMode1FanSpeed(currentHumidity);
+      analogWrite(MOTOR_PIN, speed);
+      digitalWrite(PUMP_PIN, HIGH);
+      setRGB(0, getSleepBreathBrightness(), 0); // Green sleep-rhythm breath
+    } else {
+      analogWrite(MOTOR_PIN, MOTOR_OFF);
+      digitalWrite(PUMP_PIN, LOW);
+      setRGB(0, 255, 0);                        // Solid green at target
+    }
+  }
+  else if (currentTrack == 2) {
+    // --- Mode 2: Quiet Sleep Blue ---
+    if (isHumidifying) {
+      analogWrite(MOTOR_PIN, MOTOR_LOW);        // Whisper-quiet low speed
+      digitalWrite(PUMP_PIN, HIGH);
+      setRGB(0, 0, getSleepBreathBrightness()); // Blue sleep-rhythm breath
+    } else {
+      analogWrite(MOTOR_PIN, MOTOR_OFF);
+      digitalWrite(PUMP_PIN, LOW);
+      setRGB(0, 0, DIM_BLUE);                   // Dim blue at target
+    }
+  }
+}
+
+// ================= Straw Float Switch Decoding &amp; 350ms Debounce =================
+WaterState readWaterState() {
+  bool lowOn  = (digitalRead(FLOAT_LOW_PIN) == LOW);
+  bool highOn = (digitalRead(FLOAT_HIGH_PIN) == LOW);
+
+  if (lowOn &amp;&amp; !highOn)       return STATE_LOW;
+  else if (lowOn &amp;&amp; highOn)   return STATE_MEDIUM;
+  else if (!lowOn &amp;&amp; highOn)  return STATE_HIGH;
+  else                        return STATE_UNKNOWN;
+}
+
+WaterState getDebouncedWaterState() {
+  WaterState raw = readWaterState();
+  if (raw != pendingWaterState) {
+    pendingWaterState = raw;
+    waterStateChangeTime = millis();
+  }
+  if (millis() - waterStateChangeTime &gt;= WATER_DEBOUNCE_MS) {
+    stableWaterState = pendingWaterState;
+  }
+  return stableWaterState;
+}
+
+// ================= Trimmed-Mean Average (Outlier Rejection) =================
+float getRobustAverage(int sampleCount, int delayMs, bool showRainbow) {
+  if (sampleCount &gt; 50) sampleCount = 50;
+  long samples[50];
+  int validCount = 0;
+  byte rainbowPos = 0;
+
+  for (int i = 0; i &lt; sampleCount; i++) {
+    if (showRainbow) {
+      setRainbow(rainbowPos);
+      rainbowPos += 14;
+    }
+
+    long val = getFilteredTouch();
+    if (val &gt;= 0 &amp;&amp; val &lt; 4000) {
+      samples[validCount++] = val;
+    } else if (val &lt; 0) {
+      Serial.println("[Warn] Touch timeout (-2) - check A0/A1 resistor!");
+    }
+    delay(delayMs);
+  }
+
+  if (validCount == 0) return 0;
+
+  for (int i = 0; i &lt; validCount - 1; i++) {
+    for (int j = 0; j &lt; validCount - i - 1; j++) {
+      if (samples[j] &gt; samples[j + 1]) {
+        long temp = samples[j];
+        samples[j] = samples[j + 1];
+        samples[j + 1] = temp;
+      }
+    }
+  }
+
+  // Drop lowest 20% and highest 20% spikes, average middle 60%
+  int trim = validCount / 5;
+  long sum = 0;
+  int count = 0;
+  for (int i = trim; i &lt; validCount - trim; i++) {
+    sum += samples[i];
+    count++;
+  }
+
+  return (count &gt; 0) ? ((float)sum / count) : (float)samples[validCount / 2];
+}
+
+// ================= Startup 2-Step Auto-Calibration =================
+void calibrateSensor() {
+  setRGB(0, 0, 0);
+  Serial.println("\n=== [Calibration 1/2] Hands off button... ===");
+  delay(1000);
+
+  baseline = getRobustAverage(30, 45, false);
+  Serial.print("Baseline measured: ");
+  Serial.println((long)baseline);
+
+  Serial.println("=== [Calibration 2/2] White blink - hold finger on touch zone... ===");
+  Serial.flush();
+  playBeep(NOTE_E5, 120);
+
+  for (int k = 0; k &lt; 5; k++) {
+    touchSensor.capacitiveSensor(15);
+    delay(30);
+  }
+
+  bool ledOn = false;
+  unsigned long lastBlink = millis();
+  int detectCount = 0;
+
+  long startThreshold = (long)baseline + 45;
+  long spikeCeiling   = (long)baseline + 3000;
+
+  while (detectCount &lt; 5) {
+    if (millis() - lastBlink &gt;= 150) {
+      lastBlink = millis();
+      ledOn = !ledOn;
+      if (ledOn) setRGB(255, 255, 255);
+      else       setRGB(0, 0, 0);
+    }
+
+    long val = getFilteredTouch();
+    if (val &gt; startThreshold &amp;&amp; val &lt; spikeCeiling) {
+      detectCount++;
+    } else if (val &gt;= spikeCeiling || val &lt; 0) {
+      Serial.print("[Ignore spike while waiting] ");
+      Serial.println(val);
+    } else {
+      detectCount = 0;
+    }
+    delay(25);
+  }
+
+  Serial.println("&gt;&gt;&gt; Stable touch detected! Rainbow active - hold for ~3s...");
+  delay(200);
+
+  float touchAvg = getRobustAverage(45, 60, true);
+
+  long rawDiff = (long)(touchAvg - baseline);
+  if (rawDiff &lt; 20) {
+    Serial.println("[Notice] Touch delta too small; using safe defaults.");
+    touchDelta  = 50;
+    maxValidVal = (long)baseline + 1000;
+  } else {
+    touchDelta  = max(25L, (long)(rawDiff * 0.55));
+    maxValidVal = max((long)(baseline + rawDiff * 4), (long)baseline + 1000);
+  }
+
+  Serial.println("=== Calibration Complete ===");
+  Serial.print("Baseline: ");     Serial.println((long)baseline);
+  Serial.print("Touch Avg: ");    Serial.println((long)touchAvg);
+  Serial.print("Touch Delta: ");  Serial.println(touchDelta);
+  Serial.print("Max Valid: ");    Serial.println(maxValidVal);
+  Serial.println("Release finger - entering dim-white standby...");
+  Serial.flush();
+
+  playBeep(NOTE_E5, 100);
+  playBeep(NOTE_A5, 180);
+
+  setRGB(DIM_WHITE, DIM_WHITE, DIM_WHITE);
+  delay(1500);
+
+  for (int k = 0; k &lt; 3; k++) {
+    touchSensor.capacitiveSensor(15);
+    delay(30);
+  }
+}
+
+void playBeep(int pitch, int durationMs) {
+  vol.begin();
+  vol.tone(pitch, 180);
+  vol.delay(durationMs);
+  vol.noTone();
+  vol.end();
+
+  restoreTimer1();
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+  delay(40);
+}
+
+// 5-sample min/max rejection filter for capacitive touch
+long getFilteredTouch() {
+  long sum = 0;
+  long maxVal = -999999;
+  long minVal = 999999;
+
+  for (int i = 0; i &lt; 5; i++) {
+    long val = touchSensor.capacitiveSensor(15);
+    sum += val;
+    if (val &gt; maxVal) maxVal = val;
+    if (val &lt; minVal) minVal = val;
+  }
+
+  return (sum - maxVal - minVal) / 3;
+}
+
+// Smooth linear fan speed ramp synchronized with musical chimes
+void updateMotorRamp(unsigned long &amp;elapsedMs, int deltaMs, int startSpeed, int targetSpeed, unsigned long rampMs) {
+  elapsedMs += deltaMs;
+  if (elapsedMs &gt;= rampMs) {
+    analogWrite(MOTOR_PIN, targetSpeed);
+  } else {
+    int currentSpeed = map(elapsedMs, 0, rampMs, startSpeed, targetSpeed);
+    analogWrite(MOTOR_PIN, currentSpeed);
+  }
+}
+
+void playTrackAndMotor(int* notes, int* durations, int length, int startSpeed, int targetSpeed, unsigned long rampMs) {
+  vol.begin();
+
+  int stepsPerNote = 12;
+  unsigned long elapsedMs = 0;
+
+  for (int i = 0; i &lt; length; i++) {
+    int noteDuration = 1200 / durations[i];
+    int stepDelay = noteDuration / stepsPerNote;
+    if (stepDelay &lt; 1) stepDelay = 1;
+
+    for (int s = 0; s &lt; stepsPerNote; s++) {
+      int currentVol = map(s, 0, stepsPerNote - 1, STRONG_VOL, 0);
+      vol.tone(notes[i], currentVol);
+      updateMotorRamp(elapsedMs, stepDelay, startSpeed, targetSpeed, rampMs);
+      vol.delay(stepDelay);
+    }
+
+    vol.noTone();
+    int gapDuration = noteDuration * 0.25;
+    while (gapDuration &gt; 0) {
+      int chunk = (gapDuration &gt; 15) ? 15 : gapDuration;
+      updateMotorRamp(elapsedMs, chunk, startSpeed, targetSpeed, rampMs);
+      vol.delay(chunk);
+      gapDuration -= chunk;
+    }
+  }
+
+  analogWrite(MOTOR_PIN, targetSpeed);
+
+  vol.noTone();
+  vol.end();
+
+  restoreTimer1();
+
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4: YOUR PROCESS & LESSONS LEARNED (20 pts)
+         DAIS-Inspired 50/50 Alternating Storyline + Breakthrough Spotlight + Quote
+         ========================================================================= -->
+    <section id="process" class="py-16 sm:py-24 bg-white border-t border-ice">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mb-14 sm:mb-16">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-0.5 w-10 bg-aqua"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-slateTeal">04 · Design Process &amp; Reflections</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-abyss leading-tight mb-4">
+            From Sketch to Cool Breeze at UW's The MILL
+          </h2>
+          <p class="text-base sm:text-lg text-slateTeal leading-relaxed">
+            Every single day brought a new physical hurdle—leaking PLA walls, snapped hose barbs, screaming toy motors, failed water sensors, and snapped solder joints. Here is how each challenge reshaped RainApple.
+          </p>
+        </div>
+
+        <!-- 6-Chapter Alternating 50/50 Split Editorial Storyline -->
+        <div class="space-y-16 sm:space-y-24">
+
+          <!-- Chapter 01: Text Left · Image Right -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-aqua font-mono font-bold text-sm flex items-center justify-center shrink-0">01</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">How the Idea Started</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                Observing What Actually Bothered Me
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                I love sitting inside <strong class="text-navy">UW's The MILL</strong> and bringing ideas in my head into physical reality with my own hands. RainApple started by listing every annoyance with my personal humidifier: glowing text displays, bloated mode menus I never press, and utilitarian plastic boxes that clash with a desk.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                By reducing interaction to a single hidden touch zone (Auto 50% RH &amp; Night Mode) inside a sculpted <strong class="text-navy">top-fill apple shell</strong>, I set out to unify water, air, and electronics cleanly inside one compact form.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 translate-x-2.5 translate-y-2.5 rounded-3xl bg-ice/80"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <img
+                      src="process_01_concept.jpg"
+                      alt="Initial Sketches and Apple-Inspired Onshape CAD Assembly"
+                      data-zoomable="true"
+                      data-caption="Step 01: Early industrial design sketches and full Onshape CAD assembly balancing top-fill ergonomics with internal water/electronics isolation."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/102f54/ebf8fb?text=process_01_concept.jpg%0A(Early+Sketches+%2F+Full+Apple+CAD+Assembly)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-aqua border border-aqua/30">process_01_concept.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Step 01 ·</strong> Early sketches and full Onshape assembly separating water, airflow, and electronics.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 02: Image Left · Text Right -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6 lg:order-2 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-aqua font-mono font-bold text-sm flex items-center justify-center shrink-0">02</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">Waterproofing Challenge</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                Fixing the "Sweating" 3D-Printed PLA Reservoir
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                After hours of CAD modeling and an overnight print, I poured water into my very first PLA reservoir—and immediately watched droplets sweat straight through microscopic FDM layer lines.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                To solve leaking permanently, I redesigned the tank with a raised <strong class="text-navy">crescent dry wire tunnel</strong> rising above the maximum waterline (so pump wires never pierce the bottom) and lined the entire interior with food-safe, zero-VOC <strong class="text-navy">ArtResin epoxy</strong>, turning the porous print into a permanent glass-smooth waterproof vessel.
+              </p>
+            </div>
+            <div class="lg:col-span-6 lg:order-1">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 -translate-x-2.5 translate-y-2.5 rounded-3xl bg-aqua/25"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-slateTeal">
+                    <img
+                      src="process_02_waterproofing.jpg"
+                      alt="ArtResin Epoxy-Sealed Reservoir and Crescent Dry Wire Tunnel"
+                      data-zoomable="true"
+                      data-caption="Step 02: Redesigned reservoir sealed with glossy food-safe ArtResin epoxy and an internal crescent dry tunnel above the waterline."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/377382/ebf8fb?text=process_02_waterproofing.jpg%0A(ArtResin+Epoxy+Tank+%26+Dry+Wire+Tunnel)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-ice border border-ice/30">process_02_waterproofing.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Step 02 ·</strong> ArtResin glossy interior coating + crescent dry wire tunnel for 100% leak-free operation.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 03: Text Left · Image Right -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-aqua font-mono font-bold text-sm flex items-center justify-center shrink-0">03</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">Fluid &amp; Airflow Tuning</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                Four Iterations of the Rain-Shower Lid
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Making water disperse evenly around a 360&deg; ring of narrow slots without blocking outward airflow demanded relentless iteration. My very first 8 mm hose barb snapped cleanly off when fitting the silicone tube, forcing a reinforced reprint with thicker walls and a generous root fillet.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                I adjusted the rain-shower lid depth <strong class="text-navy">four separate times</strong>: too shallow and the pump surged water to one side; too deep and it choked off the air slit. Adding a circular <strong class="text-navy">baffle cap</strong> and a sharp <strong class="text-navy">1.5 mm silent drip lip</strong> finally guided water smoothly onto the sloped tank wall without splashing or loud drips.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 translate-x-2.5 translate-y-2.5 rounded-3xl bg-ice/80"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <img
+                      src="cad_cross_section.jpg"
+                      alt="Rain-Shower Lid Cross Section with Water and Airflow Arrows"
+                      data-zoomable="true"
+                      data-caption="Step 03: CAD cross-section showing the 3 mm water dispersion slots, 1.5 mm silent drip lip, and unobstructed outward air slit."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/102f54/66c9d4?text=cad_cross_section.jpg%0A(CAD+Cross-Section+%26+4+Rain+Lid+Revisions)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-aqua border border-aqua/30">cad_cross_section.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Step 03 ·</strong> Cross-section of the 3 mm water slots, 1.5 mm silent drip lip, and clean outward air path.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 04: Image Left · Text Right -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6 lg:order-2 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-aqua font-mono font-bold text-sm flex items-center justify-center shrink-0">04</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">Acoustic Engineering</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                Chasing Silence: De-Framing a 4010 Brushless Fan
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                My earliest airflow tests used custom 3D-printed turbo and axial blades mounted on standard 5V brushed toy motors. To my sensitive ears, the carbon-brush whine amplified by the hollow plastic shell was unbearable—and the narrow air slit still barely had a breeze.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                I bought a <strong class="text-navy">5V Raspberry Pi 4010 brushless fan</strong>, carefully cut away its square plastic housing, and modeled a custom <strong class="text-navy">3D-printed spider mount with a built-in wire channel</strong> to drop the brushless core directly into my 4.2 cm duct. Paired with 31.3 kHz PWM, the harsh motor noise disappeared.
+              </p>
+            </div>
+            <div class="lg:col-span-6 lg:order-1">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 -translate-x-2.5 translate-y-2.5 rounded-3xl bg-aqua/25"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-abyss">
+                    <img
+                      src="process_04_fan_hack.jpg"
+                      alt="Brushed Motor Prototypes Compared with De-framed 4010 Brushless Fan Spider Mount"
+                      data-zoomable="true"
+                      data-caption="Step 04: Replacing loud 3D-printed brushed toy fans with a de-framed 4010 brushless core inside a custom 3D-printed spider mount."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/131a27/66c9d4?text=process_04_fan_hack.jpg%0A(3D-Printed+Fans+vs.+4010+Spider+Mount)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-aqua border border-aqua/30">process_04_fan_hack.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Step 04 ·</strong> Evolving from noisy 3D-printed brushed fans to a de-framed 4010 brushless spider mount.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 05: Highlighted Deep Ocean Breakthrough Band (Text Left · Image Right) -->
+          <article class="rounded-3xl bg-gradient-to-br from-abyss via-navy to-abyss text-mist border border-gold/45 p-6 sm:p-10 lg:p-12 shadow-elevated">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-10 h-10 rounded-xl bg-gold text-abyss font-mono font-extrabold text-sm flex items-center justify-center shrink-0">05</span>
+                  <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-gold">The Engineering Breakthrough</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  Solving Water Sensing With a Childhood Memory
+                </h3>
+                <div class="space-y-3.5 text-sm sm:text-base text-ice/90 leading-relaxed">
+                  <p>
+                    Water-level sensing inside an <strong class="text-white">8.4 cm wet tank</strong> was my hardest hurdle. Every off-the-shelf option failed: a 12-inch eTape couldn't bend; exterior capacitive foil couldn't read through thick PLA + epoxy; IR modules were too bulky; and ultrasonic modules condensed droplets while emitting irritating clicks.
+                  </p>
+                  <p>
+                    After spending hours searching online and asking AI, I realized <strong class="text-gold">the answer was already inside my own head</strong>. In elementary school, I loved growing flowers on my windowsill but always forgot to water the tray—so I built a tiny float alarm out of a drinking straw, a bamboo skewer, aluminum foil, and a buzzer.
+                  </p>
+                  <p>
+                    I iterated through <strong class="text-white">three progressively smaller straw float prototypes</strong>: lining a straw interior with copper foil for High/Low contacts, adding a copper sliding contact to a bamboo skewer, placing <strong class="text-aqua">equal-thickness tape shims</strong> on both ends so contacts never snag, and hot-glue sealing a short straw section as the buoyant float. Sometimes your own lived intuition outperforms every search engine and AI.
+                  </p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="relative group">
+                  <div class="hidden sm:block absolute -inset-2.5 translate-x-2.5 translate-y-2.5 rounded-3xl bg-gold/20"></div>
+                  <figure class="relative z-10 rounded-2xl overflow-hidden bg-abyss border border-aqua/30 shadow-elevated">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-abyss">
+                      <img
+                        src="straw_float.jpg"
+                        alt="Three Miniature Iterations of the Custom Straw Float Switch"
+                        data-zoomable="true"
+                        data-caption="Step 05: Three progressively miniaturized prototypes of the DIY straw, bamboo skewer, copper-foil, and tape-shim float switch."
+                        onerror="this.onerror=null; this.src='https://placehold.co/960x720/131a27/f7cd45?text=straw_float.jpg%0A(3+Miniaturized+Straw+Float+Switch+Prototypes)';"
+                        class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/85 text-gold border border-gold/40">straw_float.jpg</span>
+                    </div>
+                    <figcaption class="px-4 py-3 text-xs text-ice/80 bg-abyss/95 border-t border-aqua/20">
+                      <strong class="text-gold">Step 05 ·</strong> Three miniature iterations of the straw, skewer, copper-foil &amp; hot-glue float switch built to fit inside an 8.4 cm reservoir.
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 06: Image Left · Text Right -->
+          <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-6 lg:order-2 space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-navy text-gold font-mono font-bold text-sm flex items-center justify-center shrink-0">06</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-slateTeal">Final Integration at UW The MILL</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-abyss leading-snug">
+                The 10 AM &ndash; 11 PM Soldering Marathon
+              </h3>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                On final assembly day, I sat in The MILL straight from <strong class="text-navy">10:00 AM until 11:00 PM</strong> without stopping for food—permanently soldering every component onto the Prototype Shield and wiring the single 5V USB power entry. Every time I finished one solder joint in the tight base, another bent wire snapped loose, sending me back to the iron again and again.
+              </p>
+              <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+                Right before The MILL closed its doors, every circuit finally passed together. Closing the apple lid, powering on the single cord, hearing water glide gently down the rain curtain, and feeling the first cool, quiet breeze flow out gave me a feeling I will never forget.
+              </p>
+            </div>
+            <div class="lg:col-span-6 lg:order-1">
+              <div class="relative group">
+                <div class="hidden sm:block absolute -inset-3 -translate-x-2.5 translate-y-2.5 rounded-3xl bg-gold/25"></div>
+                <figure class="relative z-10 rounded-3xl overflow-hidden bg-white border border-ice shadow-soft">
+                  <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                    <img
+                      src="process_06_the_mill.jpg"
+                      alt="Late Night Soldering Bench at UW The MILL"
+                      data-zoomable="true"
+                      data-caption="Step 06: 13-hour final soldering and full-system testing session at UW's The MILL right before closing time."
+                      onerror="this.onerror=null; this.src='https://placehold.co/960x720/102f54/f7cd45?text=process_06_the_mill.jpg%0A(10AM-11PM+Soldering+Bench+at+UW+The+MILL)';"
+                      class="w-full h-full object-cover cursor-zoom-in group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-[11px] px-2.5 py-1 rounded-full bg-abyss/80 text-gold border border-gold/30">process_06_the_mill.jpg</span>
+                  </div>
+                  <figcaption class="px-4 py-3 text-xs text-slateTeal bg-white border-t border-ice/70">
+                    <strong class="text-navy">Step 06 ·</strong> Late-night soldering bench and final integration at UW's The MILL.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+
+          <!-- Key Lessons Learned Strip (3 Visual Cards) -->
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="h-0.5 w-8 bg-gold"></span>
+              <h3 class="text-xl sm:text-2xl font-bold text-abyss">Key Lessons Learned Along the Way</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="rounded-2xl bg-mist border border-ice p-6 shadow-soft">
+                <div class="text-xs font-mono font-bold text-aqua uppercase tracking-widest mb-2">Lesson 01</div>
+                <h4 class="text-base font-bold text-abyss mb-2">Real Products Demand Co-Design</h4>
+                <p class="text-sm text-slateTeal leading-relaxed">
+                  Clean CAD models and breadboard code break immediately in the physical world. Waterproofing, acoustics, timer registers, and single-cable power routing matter just as much as the core firmware.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-mist border border-ice p-6 shadow-soft">
+                <div class="text-xs font-mono font-bold text-gold uppercase tracking-widest mb-2">Lesson 02</div>
+                <h4 class="text-base font-bold text-abyss mb-2">Trust Your Own Maker Intuition</h4>
+                <p class="text-sm text-slateTeal leading-relaxed">
+                  When search results and AI keep recommending bulky off-the-shelf modules that fail in wet, tiny spaces, a grounded mechanical idea from your own experience can be smaller and far more reliable.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-mist border border-ice p-6 shadow-soft">
+                <div class="text-xs font-mono font-bold text-navy uppercase tracking-widest mb-2">Lesson 03</div>
+                <h4 class="text-base font-bold text-abyss mb-2">Finish What You Start</h4>
+                <p class="text-sm text-slateTeal leading-relaxed">
+                  Pushing past exhaustion and refusing to settle for a rough mid-fidelity mock-up is the exact bridge that turns a class assignment into an object you are proud to keep on your desk.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAIS-Style Editorial Portrait + Oversized Quotation Spotlight -->
+          <div class="rounded-3xl bg-mist border border-ice p-7 sm:p-11 shadow-soft">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-4 flex justify-center">
+                <div class="relative w-48 h-48 sm:w-56 sm:h-56 group">
+                  <div class="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-3xl bg-gold/45"></div>
+                  <img
+                    src="maker_portrait.jpg"
+                    alt="Peter Zhang with Finished RainApple Prototype"
+                    data-zoomable="true"
+                    data-caption="Peter Zhang (张怀予) with the completed RainApple prototype at UW's The MILL."
+                    onerror="this.onerror=null; this.src='https://placehold.co/560x560/102f54/ebf8fb?text=maker_portrait.jpg%0A(Peter+Zhang+%2B+RainApple)';"
+                    class="relative z-10 w-full h-full object-cover rounded-3xl border-2 border-white shadow-elevated cursor-zoom-in group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </div>
+              </div>
+              <div class="md:col-span-8">
+                <div class="text-6xl leading-none font-serif text-gold select-none mb-2">&ldquo;</div>
+                <blockquote class="font-serif italic text-abyss text-lg sm:text-xl leading-relaxed mb-5">
+                  There were moments I felt completely exhausted and tempted to stop at a mid-fidelity prototype. Then I remembered what my father always said—that he hated seeing things left half-finished, and that whatever you begin, you see it through with everything you have. Since I had already started building RainApple, I was going to finish it right.
+                </blockquote>
+                <div class="flex items-center gap-3.5">
+                  <span class="h-0.5 w-10 bg-navy"></span>
+                  <div>
+                    <div class="text-sm font-bold text-navy">Peter Zhang (张怀予)</div>
+                    <div class="text-xs text-slateTeal">Creator of RainApple · HCDE 439 Final Project · University of Washington</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5: AI USAGE & ACADEMIC ATTRIBUTION
+         ========================================================================= -->
+    <section id="ai-usage" class="py-14 sm:py-20 bg-mist border-t border-ice">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-0.5 w-10 bg-gold"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-slateTeal">05 · Transparency &amp; Attribution</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-abyss leading-tight mb-3">
+            AI Usage Statement
+          </h2>
+          <p class="text-sm sm:text-base text-slateTeal leading-relaxed">
+            In the spirit of academic transparency for HCDE 439, I used generative AI (Google Gemini) as a technical sounding board and documentation assistant during this project, while executing all physical design, fabrication, soldering, testing, and key engineering decisions independently.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="rounded-2xl bg-white border border-ice p-6 shadow-soft">
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-aqua"></span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-navy">Firmware &amp; Debugging</span>
+            </div>
+            <p class="text-sm text-slateTeal leading-relaxed">
+              Consulted AI to help troubleshoot Arduino hardware timer conflicts (boosting Timer2 to 31.3 kHz for silent fan PWM and restoring Timer1 after <code class="font-mono text-xs bg-mist px-1 py-0.5 rounded text-navy">Volume.h</code> chimes), structure the closed-loop 50% RH state machine, and refine capacitive touch filtering.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-ice p-6 shadow-soft">
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-navy">Fabrication Advisory</span>
+            </div>
+            <p class="text-sm text-slateTeal leading-relaxed">
+              Used AI to research food-safe PLA waterproofing solutions (ArtResin 100:84 weight ratio), tune Prusa MK4S slicing profiles, and generate a parametric 4010 brushless fan spider mount. When AI-suggested water sensors failed in the 8.4 cm wet tank, I independently invented and iterated the 3-state straw float switch from my own childhood experience.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-ice p-6 shadow-soft">
+            <div class="inline-flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-navy"></span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-navy">Web &amp; Documentation</span>
+            </div>
+            <p class="text-sm text-slateTeal leading-relaxed">
+              Used AI to assist with responsive HTML/Tailwind CSS layout, English editing of my personal project reflections, and rendering the clean vector schematic (<code class="font-mono text-xs bg-mist px-1 py-0.5 rounded text-navy">schematic.png</code>) verified against my final soldered Prototype Shield and working Arduino code.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-navy text-ice/90 px-6 py-4 border border-aqua/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <span>
+            <strong class="text-gold">Human Ownership:</strong> All Onshape CAD modeling, 3D printing, epoxy waterproofing, straw float prototyping, circuit soldering at UW The MILL, and physical testing were completed by <strong class="text-white">Peter Zhang (张怀予)</strong>.
+          </span>
+          <span class="font-mono text-[11px] text-aqua shrink-0">Verified · Dec 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       Footer (DAIS-inspired structured bottom bar + Back to Top)
+       ========================================================================= -->
+  <footer class="bg-abyss text-ice/75 py-12 border-t border-aqua/15">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-aqua to-gold"></span>
+        <span class="font-bold text-white">RainApple</span>
+        <span class="text-slateTeal">·</span>
+        <span>Peter Zhang (张怀予)</span>
+      </div>
+      <div class="text-ice/60 text-center">
+        HCDE 439: Physical Computing · University of Washington · Autumn 2026
+      </div>
+      <a href="#top" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-aqua/20 text-aqua hover:bg-gold hover:text-abyss hover:border-gold transition-colors text-xs font-semibold">
+        Back to top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       Interactive Full-Screen Photo Lightbox Modal (Click Any Image to Zoom)
+       ========================================================================= -->
+  <div id="lightboxModal" style="background-color: rgba(19, 26, 39, 0.94);" class="fixed inset-0 z-[100] hidden items-center justify-center backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Enlarged Image Viewer">
+    <div class="relative max-w-5xl w-full flex flex-col items-center">
+      <button id="lightboxClose" type="button" class="self-end mb-3 px-3.5 py-1.5 rounded-full bg-white/10 text-mist border border-aqua/30 hover:bg-gold hover:text-abyss hover:border-gold text-xs font-semibold transition-colors cursor-pointer">
+        Close &times;
+      </button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[78vh] w-auto max-w-full rounded-2xl border border-aqua/30 shadow-elevated object-contain bg-navy" />
+      <p id="lightboxCaption" class="mt-4 text-xs sm:text-sm text-ice/90 text-center max-w-2xl leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       Scripts: iFrame-Safe Clipboard Copy + Image Lightbox Viewer
+       ========================================================================= -->
+  <script>
+    (function () {
+      // 1. Copy Arduino Code (execCommand primary for iFrame safety)
+      const btn = document.getElementById('copyCodeBtn');
+      const codeEl = document.getElementById('arduinoCode');
+      if (btn && codeEl) {
+        btn.addEventListener('click', function () {
+          const text = codeEl.textContent || '';
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (err) {
+            copied = false;
+          }
+          document.body.removeChild(textarea);
+
+          if (copied) {
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = 'Copy Code'; }, 2000);
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = 'Copied!';
+              setTimeout(function () { btn.textContent = 'Copy Code'; }, 2000);
+            }).catch(function () {
+              btn.textContent = 'Select & Copy';
+              setTimeout(function () { btn.textContent = 'Copy Code'; }, 2000);
+            });
+          }
+        });
+      }
+
+      // 2. Click-to-Zoom Image Lightbox
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const modalCaption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+      const zoomables = document.querySelectorAll('img[data-zoomable="true"]');
+
+      function closeLightbox() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      if (modal && modalImg && modalCaption) {
+        zoomables.forEach(function (img) {
+          img.addEventListener('click', function () {
+            modalImg.src = img.currentSrc || img.src;
+            modalImg.alt = img.alt || '';
+            modalCaption.textContent = img.getAttribute('data-caption') || img.alt || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeLightbox();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLightbox();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
